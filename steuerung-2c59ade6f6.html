@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Steuerung – Speicherarten</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1116;--bg2:#161b23;--bg3:#1e2530;--ink:#eef1f5;--mute:#9aa3b0;--red:#ef3b33;--blue:#3d7bff;--blueT:#7ea6ff;--amber:#ffb400;--green:#18b46b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid #222a35;background:#0b0e12}
+#st{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
+#st i{width:10px;height:10px;border-radius:50%;background:#5a6472;flex:none}
+#st.ok i{background:var(--green);box-shadow:0 0 0 4px rgba(24,180,107,.18)}
+#st.err i{background:var(--red)}
+#timer{font:700 15px Figtree,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--bg3);border:1px solid #2f3846;border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+#timer.run{border-color:var(--amber)}
+main{flex:1;overflow:auto;padding:16px 18px 20px}
+.pos{display:flex;align-items:center;gap:10px;margin:0 0 6px}
+#num{font-size:14px;font-weight:700;color:var(--mute)}
+#demo{font-size:12px;font-weight:800;color:#0e1116;background:var(--amber);border-radius:999px;padding:3px 10px}
+#demo[hidden]{display:none}
+#ttl{font-size:28px;line-height:1.1;font-weight:900;margin:0 0 14px}
+#pts{margin:0;padding:0;list-style:none}
+#pts li{position:relative;padding:0 0 0 20px;margin:0 0 12px;font-size:18px;line-height:1.45}
+#pts li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--red)}
+#pts li.do{color:var(--amber);font-weight:600}
+#pts li.do::before{background:var(--amber)}
+#pts b{font-weight:800}
+#nxt{margin:18px 0 0;padding:12px 14px;background:var(--bg2);border-radius:12px;font-size:14px;color:var(--mute)}
+#nxt b{color:var(--ink)}
+#warn{margin:12px 0 0;font-size:14px;color:var(--red);font-weight:600}
+#warn:empty{display:none}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #222a35;background:#0b0e12}
+nav button{height:92px;border-radius:20px;border:2px solid #2f3846;background:var(--bg3);color:var(--ink);font:900 40px Figtree,sans-serif;cursor:pointer;touch-action:manipulation}
+nav button:active{transform:scale(.97);background:#2a3240}
+nav #next{background:var(--red);border-color:var(--red);color:#fff}
+nav button:disabled{opacity:.35}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.jump{display:flex;align-items:center;gap:8px;margin:18px 0 0}
+.jump label{font-size:13px;color:var(--mute)}
+.jump select{flex:1;font:600 16px Figtree,sans-serif;color:var(--ink);background:var(--bg3);border:1px solid #2f3846;border-radius:10px;padding:10px;min-height:44px}
+#gate{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:24px;z-index:9}
+#gate[hidden]{display:none}
+#gate h1{font-size:26px;margin:0 0 8px;font-weight:900}
+#gate p{font-size:15px;color:var(--mute);line-height:1.5;margin:0 0 18px}
+#gate input{width:100%;font:16px Figtree,sans-serif;padding:14px;border-radius:12px;border:1px solid #2f3846;background:var(--bg2);color:var(--ink);margin:0 0 12px}
+#gate button{height:54px;border-radius:14px;border:0;background:var(--red);color:#fff;font:800 18px Figtree,sans-serif;cursor:pointer}
+#gmsg{color:var(--red);font-weight:600;min-height:22px}
+.foot{font-size:12px;color:#6c7685;margin:20px 0 0}
+.foot button{font:600 12px Figtree,sans-serif;color:var(--mute);background:none;border:0;text-decoration:underline;cursor:pointer;padding:8px 0;min-height:36px}
+</style>
+</head>
+<body>
+<div id="gate">
+  <h1>Steuerung</h1>
+  <p>Gib deinen Moderator-Schlüssel ein. Er wird nur auf diesem Handy gespeichert.</p>
+  <input id="gk" type="password" autocomplete="off" placeholder="Moderator-Schlüssel" aria-label="Moderator-Schlüssel">
+  <button id="gb">Verbinden</button>
+  <p id="gmsg" role="status"></p>
+</div>
+
+<header>
+  <span id="st"><i></i><span id="stt">Verbinde …</span></span>
+  <button id="timer" aria-label="Stoppuhr starten oder anhalten">00:00</button>
+</header>
+<main>
+  <div class="pos"><span id="num">Folie – / 17</span><span id="demo" hidden>DEMO · Klasse macht mit</span></div>
+  <h1 id="ttl">…</h1>
+  <ul id="pts"></ul>
+  <p id="warn" role="status"></p>
+  <p id="nxt"></p>
+  <div class="jump"><label for="sel">Springen zu</label><select id="sel"></select></div>
+  <p class="foot">Die Präsentation muss offen sein und dort unter „Live“ derselbe Schlüssel stehen. <button id="logout">Schlüssel ändern</button></p>
+</main>
+<nav>
+  <button id="prev" aria-label="Vorherige Folie">←</button>
+  <button id="next" aria-label="Nächste Folie">→</button>
+</nav>
+
+<script src="live-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.97.0"></script>
+<script>
+{
+/* Stichpunkte je Folie. "!" am Anfang = Handlungshinweis (gelb). */
+const S=[
+ {n:'Titel',p:[
+  'Begrüßen, Thema nennen: welche Speicher ein PC hat – im Mittelpunkt <b>RAM</b> und <b>ROM</b>.',
+  '„Operativer Speicher“ = der Speicher, mit dem der PC <b>im laufenden Betrieb</b> arbeitet.',
+  '!Auf den QR-Code zeigen: Wer will, kann die Demos gleich auf dem eigenen Handy mitmachen. Kurz Zeit zum Scannen lassen.']},
+ {n:'Fahrplan',p:[
+  'Fünf Stationen: <b>Grundlagen → RAM → ROM → Start des PCs → Vergleich</b>.',
+  'Farben bleiben gleich: <b>Rot = RAM</b>, <b>Blau = ROM</b>, Amber = Cache, Grün = SSD/HDD.']},
+ {n:'Flüchtig oder nicht flüchtig',demo:1,p:[
+  'Die wichtigste Unterscheidung: Was passiert <b>ohne Strom</b>?',
+  '<b>RAM ist flüchtig:</b> Strom aus → Inhalt weg. Deshalb geht nicht gespeicherte Arbeit bei einem Stromausfall verloren.',
+  '<b>ROM, Flash und SSD sind nicht flüchtig:</b> Sie behalten ihre Daten ohne Strom.',
+  'Deshalb liegt das Programm, das den PC startet (Firmware), in <b>nicht flüchtigem</b> Speicher.',
+  '!Demo: „Strom ausschalten“ → RAM-Bits verschwinden, ROM-Bits bleiben. Wieder einschalten → RAM ist leer.']},
+ {n:'Speicherhierarchie',p:[
+  'Kein Speicher ist gleichzeitig <b>groß, schnell und billig</b> – deshalb mehrere Stufen.',
+  '<b>Register</b> (wenige KByte) und <b>Cache aus SRAM</b> (einige MByte) sitzen im Prozessor.',
+  '<b>Arbeitsspeicher aus DRAM:</b> einige GByte. <b>SSD/HDD:</b> einige TByte.',
+  'Je näher am Prozessor: <b>schneller, kleiner, teurer pro Bit</b>.']},
+ {n:'Zugriffszeiten im Vergleich',p:[
+  'Hochgerechnet: Würde ein Zugriff auf den <b>L1-Cache 1 Sekunde</b> dauern (echt: ca. 0,5 ns), dann bräuchte …',
+  '… der <b>RAM gut 3 Minuten</b>, die <b>SSD ca. 3,5 Tage</b>, die <b>Festplatte über 7 Monate</b>.',
+  'Echte Richtwerte (ca. 2012): 0,5 ns · 100 ns · 150 µs · 10 ms. Heutige SSDs sind teils schneller.',
+  'Botschaft: Was gerade gebraucht wird, muss <b>so nah wie möglich an den Prozessor</b>.',
+  '!Die Balken fahren nacheinander rein – „Nochmal abspielen“ startet neu.']},
+ {n:'RAM – der Arbeitsspeicher',demo:1,p:[
+  'RAM = <b>Random-Access Memory</b> = Speicher mit <b>wahlfreiem Zugriff</b>.',
+  'Jede Zelle ist über ihre Adresse <b>direkt</b> erreichbar, nicht der Reihe nach. „Random“ heißt hier „beliebig“, nicht „zufällig“.',
+  'Enthält <b>Betriebssystem, geöffnete Programme und ihre Daten</b>.',
+  'Der Prozessor greift direkt darauf zu → Größe und Tempo bestimmen, wie schnell sich der PC anfühlt.',
+  '!Demo: Adresse antippen. Wahlfrei = 1 Zugriff. Sequenziell (wie ein Magnetband) = alle Zellen davor werden durchlaufen.']},
+ {n:'Wo sitzt der Speicher?',p:[
+  'Echtes Desktop-Mainboard: oben links <b>4 RAM-Steckplätze</b>, direkt neben dem <b>Prozessor-Sockel</b>.',
+  '<b>Register und Cache</b> sieht man nicht – sie sind im Prozessor eingebaut.',
+  'Die <b>Firmware</b> (früher BIOS, heute UEFI) liegt in einem kleinen Flash-Chip auf dem Mainboard – kommt gleich noch.']},
+ {n:'SRAM und DRAM',demo:1,p:[
+  'Zwei Arten von RAM – <b>beide flüchtig</b>.',
+  '<b>SRAM:</b> Flipflop aus 2 über Kreuz verbundenen Invertern, typisch <b>6 Transistoren pro Bit</b>.',
+  'Hält das Bit selbst, <b>kein Refresh</b>, sehr schnell, aber teuer → <b>Cache</b>.',
+  '!SRAM-Demo: „1 speichern“ / „0 speichern“ zeigen. Strom aus → weg, danach steht ein undefinierter Wert drin.',
+  '<b>DRAM:</b> <b>1 Transistor + 1 Kondensator</b>. Die Ladung fließt ab.',
+  '<b>Refresh</b> = Bit auslesen und Kondensator wieder voll laden, typisch <b>alle 64 ms</b>. DRAM ist klein und günstig → <b>Arbeitsspeicher</b>.',
+  '!DRAM-Demo: Refresh ausschalten → Ladung fällt unter die Schwelle → aus der 1 wird eine 0.',
+  'Optional: DRAM-Zelle 1966 von Robert Dennard (IBM), erster käuflicher DRAM-Chip 1970: Intel 1103.']},
+ {n:'DDR-Generationen',p:[
+  'Heutiger Arbeitsspeicher ist <b>DDR-SDRAM</b>. DDR = <b>Double Data Rate</b>.',
+  'Daten bei <b>steigender und fallender Taktflanke</b> → doppelte Datenrate ohne höheren Takt (Diagramm: SDR 1×, DDR 2× pro Takt).',
+  'Jede Generation: <b>weniger Spannung</b> (2,5 V → 1,1 V), <b>mehr Tempo</b>.',
+  '<b>MT/s</b> = Millionen Übertragungen pro Sekunde. Jahr = Veröffentlichung der Norm durch das Gremium <b>JEDEC</b>; im Handel oft später (DDR4 z. B. 2014).',
+  'DDR5: Norm 2020 bis 6400 MT/s, 2024 auf bis zu 8800 MT/s erweitert.',
+  'Generationen passen nicht ineinander: <b>Kerbe an anderer Stelle</b> (auch DDR4 vs. DDR5, beide 288 Pins).']},
+ {n:'DIMM und SO-DIMM',p:[
+  '<b>DIMM</b> (Dual Inline Memory Module) = Desktop-PC, <b>SO-DIMM</b> (Small Outline DIMM) = Laptop und Mini-PC.',
+  'SO-DIMM ist <b>etwa halb so lang</b> (DDR5: ca. 133 mm gegen ca. 68 mm).',
+  'Pins: DIMM DDR4/DDR5 = 288 · SO-DIMM DDR4 = 260, DDR5 = 262.',
+  'Elektrisch fast gleich, <b>kein Leistungsunterschied</b> – beim Aufrüsten passende Bauform und Generation kaufen.']},
+ {n:'Wenn der RAM voll ist',demo:1,p:[
+  'Laufen zu viele Programme, wird der RAM voll.',
+  'Windows lagert länger nicht genutzte Daten in die Datei <b>pagefile.sys</b> auf SSD/HDD aus = <b>„virtueller Arbeitsspeicher“</b>.',
+  'Verhindert Abstürze, ist aber <b>deutlich langsamer</b> → der PC wird träge.',
+  '!Demo: Programme öffnen, bis die 16 GB voll sind → Teile wandern in die Auslagerungsdatei (Beispielwerte, vereinfacht).',
+  'Fazit: Genug RAM ist wichtig – eine Auslagerungsdatei <b>ersetzt keinen RAM</b>.']},
+ {n:'ROM – der Festwertspeicher',p:[
+  'ROM = <b>Read-Only Memory</b> = Festwertspeicher: <b>nicht flüchtig</b>, im Betrieb wird nur gelesen.',
+  '<b>Masken-ROM:</b> Inhalt schon bei der Herstellung fest, günstig in Massenproduktion. <b>PROM:</b> einmal programmierbar.',
+  'Roter Faden: Entwicklung Richtung <b>wieder beschreibbar</b>.',
+  '<b>EPROM:</b> UV-Licht löscht durch das Quarzfenster den <b>ganzen Chip</b> (ca. 20–30 Min.). 1971 von Dov Frohman (Intel) erfunden.',
+  'Fenster wurde abgeklebt – schon etwa eine Woche direkte Sonne kann löschen.',
+  '<b>EEPROM:</b> elektrisch löschbar, byteweise.',
+  '<b>Flash:</b> elektrisch, <b>blockweise</b> löschbar – steckt in SSD, USB-Stick, Handy und Firmware-Chip.',
+  'Flash: 1980 von Fujio Masuoka (Toshiba) erfunden, 1984 vorgestellt.']},
+ {n:'Firmware im Flash-Chip',p:[
+  '<b>Früher:</b> BIOS in einem echten ROM – zum Ändern Chip tauschen oder extern neu programmieren.',
+  '<b>Heute:</b> <b>UEFI</b> ersetzt das BIOS und liegt meist in einem <b>NOR-Flash-Chip</b> auf dem Mainboard (Foto: ThinkPad X220).',
+  'Weil es Flash ist, kann die Firmware per <b>Update</b> neu beschrieben werden – „Read-Only“ stimmt heute also nur noch halb.',
+  'Falls jemand fragt: BIOS = Basic Input/Output System, UEFI = Unified Extensible Firmware Interface.',
+  'Ein BIOS-Update <b>nie unterbrechen</b> – im schlimmsten Fall startet das Mainboard danach nicht mehr.']},
+ {n:'Was passiert beim Einschalten?',p:[
+  'Diese Folie zeigt, <b>warum der PC beide Speicher braucht</b>.',
+  '!Die Schritte erscheinen nacheinander – jeden kurz erklären.',
+  '1. Strom an – der <b>RAM ist leer</b>, weil er flüchtig ist.',
+  '2. Die <b>UEFI-Firmware aus dem Flash</b> läuft als Erstes.',
+  '3. Sie <b>initialisiert und testet die Hardware</b>.',
+  '4. Der <b>Boot-Manager</b> lädt das Betriebssystem <b>von der SSD in den RAM</b>.',
+  '5. Ab dann arbeitet der Prozessor mit dem RAM. Beim Ausschalten ist der RAM wieder leer.']},
+ {n:'RAM und ROM im Vergleich',p:[
+  '<b>RAM:</b> flüchtig, ständig lesen und schreiben, laufende Programme, DRAM (Module) und SRAM (Cache), steckt neben der CPU.',
+  '<b>ROM / Flash:</b> nicht flüchtig, nur lesen (Flash per Update neu beschreibbar), enthält die Firmware, kleiner Chip auf dem Mainboard.',
+  'Kernaussage: <b>RAM</b> = schneller Speicher für den laufenden Betrieb. <b>ROM/Flash</b> = Firmware für den Start, bleibt ohne Strom erhalten.']},
+ {n:'Danke',p:[
+  'Bedanken, Fragen einladen.',
+  'Mögliche Frage „Wie viel RAM braucht man?“ → hängt von den Programmen ab; mehr RAM hilft vor allem, wenn sonst ausgelagert werden muss.',
+  'Mögliche Frage „Ist eine SSD auch RAM?“ → Nein, Massenspeicher: nicht flüchtig und viel langsamer als RAM.']},
+ {n:'Quellen',p:[
+  'Nur kurz zeigen, nicht vorlesen: alle Fakten und Bilder mit Herkunft und Lizenz.']}
+];
+const N=S.length;
+const $=id=>document.getElementById(id);
+let pos=1,lkey='',pendAt=0,live={slide:0};
+try{lkey=localStorage.getItem('liveKey')||'';}catch(e){}
+
+$('sel').innerHTML=S.map((x,i)=>'<option value="'+(i+1)+'">'+(i+1)+'. '+x.n+'</option>').join('');
+
+function render(){
+  const s=S[pos-1];
+  $('num').textContent='Folie '+pos+' / '+N;
+  $('ttl').textContent=s.n;
+  $('demo').hidden=!s.demo;
+  $('pts').innerHTML=s.p.map(t=>t[0]==='!'?'<li class="do">'+t.slice(1)+'</li>':'<li>'+t+'</li>').join('');
+  $('nxt').innerHTML=pos<N?'Als Nächstes: <b></b>':'Letzte Folie';
+  if(pos<N)$('nxt').querySelector('b').textContent=(pos+1)+'. '+S[pos].n;
+  $('sel').value=String(pos);
+  $('prev').disabled=pos<=1;$('next').disabled=pos>=N;
+}
+function status(t,c){$('stt').textContent=t;$('st').className=c||'';}
+
+const cfg=window.LIVE_CONFIG||{};
+const sb=(cfg.url&&cfg.key&&window.supabase)?window.supabase.createClient(cfg.url,cfg.key):null;
+
+async function send(t){
+  t=Math.max(1,Math.min(N,t));pos=t;render();
+  if(!sb){status('Keine Verbindung','err');return;}
+  pendAt=Date.now();$('warn').textContent='';
+  try{const {data,error}=await sb.rpc('set_target',{p_key:lkey,p_slide:t});
+    if(error)throw error;
+    if(data!==true){status('Schlüssel falsch','err');showGate('Schlüssel falsch.');return;}
+    setTimeout(()=>{if(pendAt&&Date.now()-pendAt>=2900&&live.slide!==pos)$('warn').textContent='Die Präsentation reagiert nicht. Ist sie offen und unter „Live“ der Schlüssel eingetragen?';},3000);
+  }catch(e){status('Keine Verbindung','err');}
+}
+function apply(row){
+  if(!row)return;
+  const sl=parseInt(row.slide,10)||0;live.slide=sl;
+  const fresh=Date.now()-(Date.parse(row.updated_at)||0)<3*3600*1000;
+  if(sl===pos){pendAt=0;$('warn').textContent='';}
+  status(fresh?'Präsentation auf Folie '+sl:'Präsentation nicht aktiv','ok');
+  if(fresh&&sl>=1&&sl<=N&&!pendAt&&sl!==pos){pos=sl;render();}
+  if(pendAt&&Date.now()-pendAt>3500)pendAt=0;
+}
+async function load(){if(!sb)return;try{const {data,error}=await sb.from('live_state').select('slide,updated_at').eq('id',1).maybeSingle();if(error)throw error;apply(data);}catch(e){status('Keine Verbindung','err');}}
+
+$('next').onclick=()=>send(pos+1);
+$('prev').onclick=()=>send(pos-1);
+$('sel').onchange=e=>send(parseInt(e.target.value,10));
+
+/* Schlüssel */
+function showGate(m){$('gate').hidden=false;$('gmsg').textContent=m||'';$('gk').value=lkey;}
+$('gb').onclick=async()=>{
+  const k=$('gk').value.trim();if(!k)return;
+  if(!sb){$('gmsg').textContent='Keine Verbindung zum Server.';return;}
+  $('gmsg').textContent='Prüfe …';
+  try{const {data,error}=await sb.rpc('check_key',{p_key:k});if(error)throw error;
+    if(data===true){lkey=k;try{localStorage.setItem('liveKey',k);}catch(e){}$('gate').hidden=true;wake();}
+    else $('gmsg').textContent='Schlüssel falsch.';}
+  catch(e){$('gmsg').textContent='Keine Verbindung zum Server.';}
+};
+$('gk').addEventListener('keydown',e=>{if(e.key==='Enter')$('gb').click();});
+$('logout').onclick=()=>showGate('');
+if(lkey)$('gate').hidden=true;
+
+/* Bildschirm wach halten */
+let wl=null;
+async function wake(){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null;});}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){wake();load();}});
+document.addEventListener('click',wake,{once:true});
+
+/* Stoppuhr */
+let t0=0,acc=0,tick=null;
+function fmt(ms){const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+$('timer').onclick=()=>{
+  if(tick){acc+=Date.now()-t0;clearInterval(tick);tick=null;$('timer').classList.remove('run');}
+  else{t0=Date.now();tick=setInterval(()=>{$('timer').textContent=fmt(acc+Date.now()-t0);},500);$('timer').classList.add('run');}
+};
+
+render();
+if(sb){
+  load();
+  sb.channel('steuerung').on('postgres_changes',{event:'UPDATE',schema:'public',table:'live_state',filter:'id=eq.1'},p=>apply(p.new)).subscribe();
+  setInterval(load,3000);
+}else status('Keine Verbindung','err');
+}
+</script>
+</body>
+</html>

@@ -850,6 +850,16 @@ setInterval(()=>{if(sb&&lkey)live();},60000);
   document.getElementById('lsave').onclick=()=>{lkey=inp.value.trim();try{localStorage.setItem('liveKey',lkey);}catch(e){}live();};
   inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')document.getElementById('lsave').click();});
 }
+/* Fernbedienung: Befehle vom Handy annehmen */
+if(sb){
+  let seen=null,pend=null;
+  const go=t=>{if(!(t>=1&&t<=N))return;if(busy){pend=t;return;}if(t-1!==cur)show(t-1);};
+  setInterval(()=>{if(pend!==null&&!busy){const t=pend;pend=null;go(t);}},150);
+  const handle=row=>{if(!row)return;const q=Number(row.target_seq)||0;if(seen===null){seen=q;return;}if(q>seen){seen=q;if(lkey)go(parseInt(row.target,10));}};
+  sb.from('live_state').select('target,target_seq').eq('id',1).maybeSingle().then(r=>{if(r&&r.data&&seen===null)seen=Number(r.data.target_seq)||0;},()=>{});
+  sb.channel('remote').on('postgres_changes',{event:'UPDATE',schema:'public',table:'live_state',filter:'id=eq.1'},p=>handle(p.new)).subscribe();
+  setInterval(async()=>{if(!lkey)return;try{const {data}=await sb.from('live_state').select('target,target_seq').eq('id',1).maybeSingle();handle(data);}catch(e){}},2000);
+}
 /* QR-Code zur Mitmach-Seite */
 {
   const url=new URL('mitmachen.html',location.href.split('#')[0]).href;
