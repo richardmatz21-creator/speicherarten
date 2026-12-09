@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mitmachen – Speicherarten: RAM / ROM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1116;--bg2:#161b23;--bg3:#1e2530;--ink:#eef1f5;--mute:#9aa3b0;--red:#ef3b33;--blue:#3d7bff;--blueT:#7ea6ff;--amber:#ffb400;--green:#18b46b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{position:sticky;top:0;z-index:5;background:rgba(14,17,22,.96);border-bottom:1px solid #222a35;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header h1{font-size:17px;margin:0;font-weight:800;line-height:1.2}
+.bars{display:flex;gap:5px;margin-bottom:6px}.bars b{width:22px;height:4px;border-radius:2px}
+#st{font-size:13px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:8px;white-space:nowrap}
+#st i{width:10px;height:10px;border-radius:50%;background:#5a6472;flex:none}
+#st.live i{background:var(--green);box-shadow:0 0 0 4px rgba(24,180,107,.18)}
+#st.err i{background:var(--red)}
+#now{margin:0;padding:12px 16px 0;font-size:14px;color:var(--mute);min-height:30px}
+#wait{padding:56px 22px;text-align:center}
+#wait h2{font-size:23px;line-height:1.25;margin:0 0 12px;font-weight:800}
+#wait p{font-size:16px;line-height:1.5;color:var(--mute);margin:0 auto;max-width:420px}
+.dots{display:flex;gap:8px;justify-content:center;margin:0 0 22px}
+.dots span{width:12px;height:12px;border-radius:50%;animation:bl 1.4s ease-in-out infinite both}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}.dots span:nth-child(4){animation-delay:.6s}
+@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}
+#demos{width:820px;zoom:var(--z,1);margin:0 auto;padding:22px 0 60px}
+.aud[hidden],#wait[hidden]{display:none}
+.aud{animation:pop .4s cubic-bezier(.2,1.1,.4,1) both}
+.aud>h2{font-size:54px;line-height:1.1;margin:0 0 10px;font-weight:900}
+.aud>.lead{font-size:31px;line-height:1.4;color:var(--mute);margin:0 0 28px}
+/* Bedienelemente auf den Folien */
+.btn{font:700 24px Figtree,sans-serif;color:var(--ink);background:var(--bg3);border:2px solid #34404f;border-radius:14px;padding:12px 24px;cursor:pointer;transition:background .2s,border-color .2s}
+.btn:hover{border-color:#5a6779}
+.btn:focus-visible{outline:4px solid var(--amber);outline-offset:3px}
+.btn.on{background:#2b2410;border-color:var(--amber);color:var(--amber)}
+.btn:disabled{opacity:.35;cursor:default}
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.readout{font-size:26px;color:var(--mute);font-variant-numeric:tabular-nums}
+.readout b{color:var(--ink)}
+.hintline{font-size:20px;color:var(--mute);margin:0}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+
+.s-vol .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin:20px 0 34px}
+.s-vol .card{background:var(--bg2);border-radius:28px;padding:44px 52px 40px;border-top:14px solid;transition:filter .5s}
+.s-vol .card h3{font-size:52px;margin:0 0 4px;font-weight:900}
+.s-vol .card .k{font-size:26px;color:var(--mute);margin:0 0 20px}
+.s-vol .card p.d{font-size:30px;margin:0 0 26px}
+.s-vol .bits{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin:0 0 20px}
+.s-vol .bits span{height:58px;border-radius:10px;background:var(--bg3);display:grid;place-items:center;font:800 30px ui-monospace,Consolas,monospace;color:var(--ink);transition:background .25s,color .25s,opacity .25s}
+.s-vol .r .bits span.v{background:rgba(239,59,51,.22);color:#ffd9d6}
+.s-vol .b .bits span.v{background:rgba(61,123,255,.22);color:#dbe6ff}
+.s-vol .bits span.x{color:#4a5462}
+.s-vol .st{font-size:27px;font-weight:700;margin:0}
+.s-vol.off .card.r{filter:brightness(.55) saturate(.6)}
+.s-vol .ctl{justify-content:flex-start}
+.s-vol .pw{display:inline-flex;align-items:center;gap:14px}
+.s-vol .led{width:22px;height:22px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green);transition:background .3s,box-shadow .3s}
+.s-vol.off .led{background:#3a4350;box-shadow:none}
+
+
+.s-ram .grid{display:grid;grid-template-columns:700px 1fr;gap:70px;flex:1}
+.s-ram dl{margin:0}
+.s-ram dt{font-size:24px;font-weight:700;color:var(--red);margin:0 0 4px}
+.s-ram dd{margin:0 0 20px;font-size:29px;line-height:1.4}
+.s-ram img{width:100%;height:96px;object-fit:cover;border-radius:14px;display:block}
+.s-ram .cap{margin:6px 0 14px;font-size:19px}
+.s-ram .demo{background:var(--bg2);border-radius:22px;padding:18px 24px}
+.s-ram .demo h3{font-size:26px;margin:0 0 14px;font-weight:800}
+.s-ram .cells{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:12px 0 8px}
+.s-ram .cells button{height:46px;border-radius:9px;border:2px solid transparent;background:var(--bg3);color:var(--mute);font:600 17px ui-monospace,Consolas,monospace;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.s-ram .cells button.scan{background:#3a2422;color:#ffd9d6}
+.s-ram .cells button.hit{background:var(--red);color:#fff;border-color:#ffb3ad}
+.s-ram .cells button:focus-visible{outline:3px solid var(--amber)}
+
+
+.s-sd .two{display:grid;grid-template-columns:1fr 1fr;gap:44px;flex:1}
+.s-sd .col{background:var(--bg2);border-radius:26px;padding:30px 40px;display:flex;flex-direction:column}
+.s-sd h3{font-size:44px;margin:0 0 2px;font-weight:900}
+.s-sd .use{font-size:24px;color:var(--mute);margin:0 0 6px}
+.s-sd svg{display:block;width:100%;height:250px;margin:0 0 8px}
+.s-sd .wire{fill:none;stroke-width:7;stroke-linecap:round;transition:stroke .3s}
+.s-sd .w1{stroke:var(--amber)}.s-sd .w0{stroke:#3a4350}.s-sd .woff{stroke:#2a313b;stroke-dasharray:10 10}
+.s-sd .gate{fill:#1e2530;stroke:#c9d2de;stroke-width:5}
+.s-sd .nodeval{font:900 40px Figtree,sans-serif;text-anchor:middle}
+.s-sd .lbl{font:700 22px Figtree,sans-serif;fill:#9aa3b0;text-anchor:middle}
+.s-sd .ctl{margin:4px 0 10px}
+.s-sd .btn{font-size:21px;padding:9px 18px}
+.s-sd ul{margin:8px 0 0;padding-left:28px}
+.s-sd li{font-size:25px;margin:0 0 4px;line-height:1.35}
+.s-sd .readout{font-size:23px;margin:0;min-height:32px}
+.s-sd .flash{animation:flash .6s ease-out}
+@keyframes flash{from{opacity:1}to{opacity:0}}
+
+
+.s-full .sim{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;margin:10px 0 26px}
+.s-full .box{background:var(--bg2);border-radius:24px;padding:30px 36px}
+.s-full .box h3{font-size:38px;margin:0 0 6px;font-weight:900}
+.s-full .box .sub{font-size:24px;color:var(--mute);margin:0 0 18px}
+.s-full .cap{display:flex;height:110px;border-radius:14px;background:var(--bg3);overflow:hidden;gap:3px;padding:3px}
+.s-full .blk{border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#0e1116;white-space:nowrap;overflow:hidden;animation:pop .35s cubic-bezier(.2,1.2,.4,1) both;padding:0 6px}
+.s-full .pf{display:flex;flex-wrap:wrap;gap:8px;min-height:96px;align-content:flex-start}
+.s-full .pf .blk{height:44px;padding:0 14px;opacity:.85}
+.s-full .ctl{margin:0 0 6px}
+.s-full .warn{color:var(--red);font-weight:700}
+.s-full .note{margin:0;font-size:28px;max-width:1600px}
+.s-full code{font-family:ui-monospace,Consolas,monospace;font-size:26px;background:var(--bg3);padding:2px 10px;border-radius:8px}
+
+/* Anpassungen für Handy und Tablet */
+.aud .two,.aud .sim{grid-template-columns:1fr!important;gap:30px!important;margin:0 0 28px!important}
+.aud .btn{font-size:32px;padding:18px 26px;border-radius:16px}
+.aud .ctl{gap:16px}
+.aud .readout{font-size:30px;line-height:1.4}
+.aud p,.aud li{font-size:30px;line-height:1.4}
+.aud .hintline{display:none}
+.s-vol .card{padding:40px 40px 36px}
+.s-vol .card p.d{font-size:32px}
+.s-ram .demo{padding:28px}
+.s-ram .demo h3{font-size:34px}
+.s-ram .cells button{height:72px;font-size:24px;border-radius:12px}
+.s-sd .col{padding:34px 36px}
+.s-sd .btn{font-size:30px;padding:16px 22px}
+.s-sd .readout{font-size:28px;min-height:84px}
+.s-sd li{font-size:28px}
+.s-full .blk{font-size:22px}
+.s-full .pf .blk{height:56px}
+.s-full .note{font-size:30px}
+footer{font-size:12px;color:#6c7685;text-align:center;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="bars" aria-hidden="true"><b style="background:var(--red)"></b><b style="background:var(--amber)"></b><b style="background:var(--blue)"></b><b style="background:var(--green)"></b></div><h1>Speicherarten: RAM / ROM</h1></div>
+  <span id="st"><i></i><span id="stt">Verbinde …</span></span>
+</header>
+<p id="now"></p>
+<div id="wait">
+  <div class="dots" aria-hidden="true"><span style="background:var(--red)"></span><span style="background:var(--amber)"></span><span style="background:var(--blue)"></span><span style="background:var(--green)"></span></div>
+  <h2 id="wt">Warte auf die Präsentation …</h2>
+  <p id="wp">Sobald eine Folie zum Ausprobieren kommt, erscheint sie hier automatisch. Die Seite einfach offen lassen.</p>
+</div>
+<div id="demos">
+  <section class="aud s-vol" data-demo="vol" hidden>
+    <h2>Was passiert ohne Strom?</h2>
+    <p class="lead">Schalte den Strom aus und wieder ein.</p>
+    <div class="two seq">
+    <div class="card r" style="border-color:var(--red)">
+      <h3 class="red">flüchtig</h3>
+      <p class="k">volatile – z. B. RAM</p>
+      <p class="d">Die Daten gehen nach dem <b>Abschalten der Stromzufuhr verloren</b>.</p>
+      <div class="bits" id="volRam"></div>
+      <p class="st" id="volRamSt">Daten vorhanden</p>
+    </div>
+    <div class="card b" style="border-color:var(--blue)">
+      <h3 class="blue">nicht flüchtig</h3>
+      <p class="k">non-volatile – z. B. ROM, Flash, SSD</p>
+      <p class="d">Der Speicher <b>hält seine Daten auch ohne Strom</b>.</p>
+      <div class="bits" id="volRom"></div>
+      <p class="st" id="volRomSt">Daten vorhanden</p>
+    </div>
+  </div>
+  <div class="ctl ia in">
+    <span class="pw"><span class="led"></span><button class="btn" id="volPwr">Strom ausschalten</button></span>
+    <button class="btn" id="volLoad" disabled>RAM neu beschreiben</button>
+    <p class="hintline">Zum Ausprobieren: Strom aus- und wieder einschalten.</p>
+  </div>
+  </section>
+  <section class="aud s-ram" data-demo="ram" hidden>
+    <h2>Wahlfreier Zugriff</h2>
+    <p class="lead">Tippe auf eine Adresse – einmal im RAM-Modus, einmal sequenziell.</p>
+    <div class="demo ia">
+        <h3>Ausprobieren: Adresse anklicken</h3>
+        <div class="ctl"><button class="btn on" id="ramRand">Wahlfreier Zugriff (RAM)</button><button class="btn" id="ramSeq">Sequenziell (z. B. Magnetband)</button></div>
+        <div class="cells" id="ramCells"></div>
+        <p class="readout" id="ramOut">Klick auf eine Zelle.</p>
+      </div>
+  </section>
+  <section class="aud s-sd" data-demo="sd" hidden>
+    <h2>SRAM und DRAM</h2>
+    <p class="lead">Speichere ein Bit im Flipflop. Schalte beim DRAM den Refresh aus und beobachte die Ladung.</p>
+    <div class="two seq">
+    <div class="col ia" style="border-top:12px solid var(--amber)">
+      <h3 class="amber">SRAM <span style="font-size:28px;color:var(--mute);font-weight:600">statisch · Flipflop</span></h3>
+      <p class="use">Einsatz: Cache und Register im Prozessor</p>
+      <svg viewBox="0 0 700 250" aria-label="Flipflop aus zwei über Kreuz verbundenen Invertern mit den Knoten Q und Q-quer">
+        <path id="ffWq" class="wire w1" d="M410 70 H520 V180 H410"/>
+        <path id="ffWn" class="wire w0" d="M290 180 H180 V70 H290"/>
+        <path class="gate" d="M290 35 L290 105 L390 70 Z"/><circle class="gate" cx="400" cy="70" r="10"/>
+        <path class="gate" d="M410 145 L410 215 L310 180 Z"/><circle class="gate" cx="300" cy="180" r="10"/>
+        <circle id="ffQc" cx="560" cy="125" r="38" fill="#1e2530" stroke="#ffb400" stroke-width="5"/>
+        <text id="ffQ" class="nodeval" x="560" y="139" fill="#ffb400">1</text>
+        <circle id="ffNc" cx="140" cy="125" r="38" fill="#1e2530" stroke="#3a4350" stroke-width="5"/>
+        <text id="ffN" class="nodeval" x="140" y="139" fill="#9aa3b0">0</text>
+        <text class="lbl" x="560" y="200">Q</text><text class="lbl" x="140" y="200">Q̄</text>
+        <text class="lbl" x="340" y="28">Inverter A</text><text class="lbl" x="360" y="245">Inverter B</text>
+      </svg>
+      <div class="ctl"><button class="btn" id="ffSet">1 speichern</button><button class="btn" id="ffReset">0 speichern</button><button class="btn" id="ffPwr">Strom aus</button></div>
+      <p class="readout" id="ffOut">Gespeichert: <b>1</b> – die beiden Inverter halten sich gegenseitig.</p>
+      <ul>
+        <li><b>6 Transistoren</b> pro Bit (typische 6T-Zelle), <b>kein Refresh</b></li>
+        <li>sehr kurze Zugriffszeit, aber <b>teurer pro Bit</b></li>
+      </ul>
+    </div>
+    <div class="col ia" style="border-top:12px solid var(--red)">
+      <h3 class="red">DRAM <span style="font-size:28px;color:var(--mute);font-weight:600">dynamisch · Kondensator</span></h3>
+      <p class="use">Einsatz: Arbeitsspeicher (RAM-Module)</p>
+      <svg viewBox="0 0 700 250" aria-label="DRAM-Zelle aus Transistor und Kondensator mit sichtbarem Ladestand und Schwelle">
+        <g stroke="#c9d2de" stroke-width="5" fill="none"><path d="M30 120 H190 M310 120 H440"/><path d="M250 30 V85"/></g>
+        <rect x="190" y="85" width="120" height="70" rx="12" fill="#1e2530" stroke="#c9d2de" stroke-width="5"/>
+        <text class="lbl" x="250" y="127" fill="#eef1f5" style="fill:#eef1f5">Transistor</text>
+        <text class="lbl" x="105" y="105">Bitleitung</text><text class="lbl" x="330" y="40">Wortleitung</text>
+        <rect x="440" y="30" width="100" height="180" rx="12" fill="none" stroke="#ef3b33" stroke-width="5"/>
+        <rect id="dcFill" x="449" y="39" width="82" height="162" rx="7" fill="#ef3b33"/>
+        <line x1="440" y1="120" x2="540" y2="120" stroke="#eef1f5" stroke-width="3" stroke-dasharray="8 7"/>
+        <text class="lbl" x="600" y="126" style="font-size:19px">Schwelle</text>
+        <text class="lbl" x="490" y="240">Kondensator</text>
+        <text id="dcFlash" x="620" y="70" text-anchor="middle" style="font:800 26px Figtree,sans-serif;fill:#ffb400;opacity:0">Refresh</text>
+      </svg>
+      <div class="ctl"><button class="btn" id="dcW1">1 schreiben</button><button class="btn" id="dcW0">0 schreiben</button><button class="btn on" id="dcRef">Refresh: an</button></div>
+      <p class="readout" id="dcOut">Ladung: <b>100 %</b> · gelesen: <b>1</b></p>
+      <ul>
+        <li><b>1 Transistor + 1 Kondensator</b> pro Bit, Ladung fließt ab</li>
+        <li>Refresh typisch alle <b>64 ms</b> – hier in Zeitlupe</li>
+      </ul>
+    </div>
+  </div>
+  </section>
+  <section class="aud s-full" data-demo="full" hidden>
+    <h2>Wenn der RAM voll ist</h2>
+    <p class="lead">Öffne nacheinander Programme.</p>
+    <div class="sim ia in">
+    <div class="box" style="border-left:12px solid var(--red)">
+      <h3 class="red">Arbeitsspeicher</h3>
+      <p class="sub" id="fullUse">Belegt: 0 von 16 GB</p>
+      <div class="cap" id="fullRam"></div>
+    </div>
+    <div class="box" style="border-left:12px solid var(--green)">
+      <h3 class="green">Auslagerungsdatei</h3>
+      <p class="sub"><code>pagefile.sys</code> auf der SSD</p>
+      <div class="pf" id="fullPf"></div>
+    </div>
+  </div>
+  <div class="ctl ia in"><button class="btn" id="fullOpen">Programm öffnen</button><button class="btn" id="fullReset">Zurücksetzen</button><span class="readout" id="fullOut">Beispielwerte, vereinfachtes Modell, 16 GB RAM.</span></div>
+  <p class="note in">Ist der RAM voll, verschiebt Windows länger nicht genutzte Daten in die Auslagerungsdatei und nennt das <b>„virtueller Arbeitsspeicher“</b>. Das verhindert Abstürze, ist aber <b>deutlich langsamer</b> als echter RAM. Eine Auslagerungsdatei ersetzt keinen RAM.</p>
+  </section>
+</div>
+<footer>Mitmach-Seite zur Präsentation von Richard Matz. Es werden keine Daten von dir gespeichert.</footer>
+<script src="live-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.97.0"></script>
+<script src="demos.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const secs=[...document.querySelectorAll('.aud')];
+const known={vol:1,ram:1,sd:1,full:1};
+let cur=null,lastAt=0;
+function fit(){const w=Math.min(innerWidth,1000);$('demos').style.setProperty('--z',Math.min(1.2,(w-28)/820).toFixed(3));}
+addEventListener('resize',fit);fit();
+const hk=d=>window.Demos&&window.Demos['s-'+d];
+function status(t,c){$('stt').textContent=t;$('st').className=c||'';}
+function show(demo){
+  if(demo===cur)return;
+  if(cur){const h=hk(cur);if(h&&h.leave)h.leave();}
+  secs.forEach(s=>s.hidden=s.dataset.demo!==demo);
+  $('wait').hidden=!!demo;cur=demo;
+  if(demo){const h=hk(demo);if(h&&h.enter)h.enter();scrollTo(0,0);}
+}
+function apply(st){
+  if(!st)return;
+  const t=Date.parse(st.updated_at)||0;
+  if(t&&t<lastAt)return;lastAt=t;
+  const fresh=Date.now()-t<3*3600*1000;
+  if(!fresh){$('now').textContent='';$('wt').textContent='Die Präsentation hat noch nicht begonnen';show('');return;}
+  const slide=parseInt(st.slide,10)||0,total=parseInt(st.total,10)||0,name=String(st.name||'').slice(0,60);
+  $('now').textContent=slide?'Gerade vorne: Folie '+slide+' von '+total+' · '+name:'';
+  $('wt').textContent='Gerade gibt es nichts zum Ausprobieren';
+  show(known[st.demo]?st.demo:'');
+}
+const cfg=window.LIVE_CONFIG||{};
+if(!cfg.url||!cfg.key||!window.supabase){status('Nicht verbunden','err');}
+else{
+  const sb=window.supabase.createClient(cfg.url,cfg.key);
+  let ok=false;
+  async function load(){
+    try{const {data,error}=await sb.from('live_state').select('*').eq('id',1).maybeSingle();
+      if(error)throw error;apply(data);if(!ok)status('Verbunden','live');}
+    catch(e){status('Keine Verbindung','err');}
+  }
+  load();
+  sb.channel('live-state').on('postgres_changes',{event:'UPDATE',schema:'public',table:'live_state',filter:'id=eq.1'},p=>apply(p.new))
+    .subscribe(s=>{if(s==='SUBSCRIBED'){ok=true;status('Live','live');}else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT'||s==='CLOSED'){ok=false;}});
+  setInterval(load,4000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
+}
+}
+</script>
+</body>
+</html>
