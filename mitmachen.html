@@ -3,98 +3,154 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0a08">
 <title>Mitmachen – Speicherarten: RAM / ROM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0e1116;--bg2:#161b23;--bg3:#1e2530;--ink:#eef1f5;--mute:#9aa3b0;--red:#ef3b33;--blue:#3d7bff;--blueT:#7ea6ff;--amber:#ffb400;--green:#18b46b;color-scheme:dark}
+:root{--bg:#0b0a08;--bg2:#16110c;--bg3:#221a12;--ink:#f3ede4;--mute:#a3998b;--red:#ef3b33;--blue:#4d8dff;--blueT:#8fb3ff;--amber:#e8b04a;--green:#2fbf71;--cu:#c8873a;--line:#3a2c1c;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{overflow-x:hidden}
+body{margin:0;background:radial-gradient(900px 700px at 80% 0%,#1a130b 0%,#0b0a08 60%) fixed,#0b0a08;color:var(--ink);font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-header{position:sticky;top:0;z-index:5;background:rgba(14,17,22,.96);border-bottom:1px solid #222a35;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-header h1{font-size:17px;margin:0;font-weight:800;line-height:1.2}
-.bars{display:flex;gap:5px;margin-bottom:6px}.bars b{width:22px;height:4px;border-radius:2px}
-#st{font-size:13px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:8px;white-space:nowrap}
-#st i{width:10px;height:10px;border-radius:50%;background:#5a6472;flex:none}
-#st.live i{background:var(--green);box-shadow:0 0 0 4px rgba(24,180,107,.18)}
+header{position:sticky;top:0;z-index:5;background:rgba(11,10,8,.96);border-bottom:2px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header h1{font:700 15px "Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.04em;margin:0;line-height:1.25}
+header h1 em{font-style:normal;color:var(--amber)}
+.bars{display:flex;gap:5px;margin-bottom:6px}.bars b{width:22px;height:4px}
+#st{flex:none;font:600 12px "Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);display:flex;align-items:center;gap:8px;white-space:nowrap}
+#st i{width:10px;height:10px;background:#5a4a36;flex:none}
+#st.live i{background:var(--green);box-shadow:0 0 0 4px rgba(47,191,113,.18)}
 #st.err i{background:var(--red)}
 #now{margin:0;padding:12px 16px 0;font-size:14px;color:var(--mute);min-height:30px}
 #wait{padding:56px 22px;text-align:center}
-#wait h2{font-size:23px;line-height:1.25;margin:0 0 12px;font-weight:800}
+#wait h2{font:700 22px "Chakra Petch",sans-serif;text-transform:uppercase;line-height:1.25;margin:0 0 12px}
 #wait p{font-size:16px;line-height:1.5;color:var(--mute);margin:0 auto;max-width:420px}
-.dots{display:flex;gap:8px;justify-content:center;margin:0 0 22px}
-.dots span{width:12px;height:12px;border-radius:50%;animation:bl 1.4s ease-in-out infinite both}
-.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}.dots span:nth-child(4){animation-delay:.6s}
-@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.chipwait{width:84px;height:84px;margin:0 auto 26px;border:3px solid var(--cu);position:relative;background:#16110c}
+.chipwait::before{content:"";position:absolute;inset:18px;border:2px solid #4a3926;animation:pulse 1.6s ease-in-out infinite}
+.chipwait::after{content:"";position:absolute;left:-14px;right:-14px;top:20px;bottom:20px;background:repeating-linear-gradient(180deg,var(--cu) 0 4px,transparent 4px 12px);z-index:-1}
+@keyframes pulse{50%{border-color:var(--amber);box-shadow:0 0 18px rgba(232,176,74,.5)}}
 #demos{width:820px;zoom:var(--z,1);margin:0 auto;padding:22px 0 60px}
 .aud[hidden],#wait[hidden]{display:none}
 .aud{animation:pop .4s cubic-bezier(.2,1.1,.4,1) both}
-.aud>h2{font-size:54px;line-height:1.1;margin:0 0 10px;font-weight:900}
-.aud>.lead{font-size:31px;line-height:1.4;color:var(--mute);margin:0 0 28px}
+.aud>h2{font:700 52px "Chakra Petch",sans-serif;text-transform:uppercase;line-height:1.05;margin:0 0 12px}
+.aud>.lead{font-size:30px;line-height:1.4;color:var(--mute);margin:0 0 28px}
 /* Bedienelemente auf den Folien */
-.btn{font:700 24px Figtree,sans-serif;color:var(--ink);background:var(--bg3);border:2px solid #34404f;border-radius:14px;padding:12px 24px;cursor:pointer;transition:background .2s,border-color .2s}
-.btn:hover{border-color:#5a6779}
+.btn{font:600 24px "Chakra Petch",sans-serif;letter-spacing:.02em;color:var(--ink);background:var(--bg3);border:2px solid #4a3926;border-radius:6px;padding:12px 24px;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
+.btn:hover{border-color:var(--cu)}
 .btn:focus-visible{outline:4px solid var(--amber);outline-offset:3px}
-.btn.on{background:#2b2410;border-color:var(--amber);color:var(--amber)}
+.btn.on{background:#2b2010;border-color:var(--amber);color:var(--amber);box-shadow:0 0 14px rgba(232,176,74,.25)}
 .btn:disabled{opacity:.35;cursor:default}
 .ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .readout{font-size:26px;color:var(--mute);font-variant-numeric:tabular-nums}
 .readout b{color:var(--ink)}
 .hintline{font-size:20px;color:var(--mute);margin:0}
 @keyframes pop{from{opacity:0;transform:scale(.4)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
 
-.s-vol .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin:20px 0 34px}
-.s-vol .card{background:var(--bg2);border-radius:28px;padding:44px 52px 40px;border-top:14px solid;transition:filter .5s}
-.s-vol .card h3{font-size:52px;margin:0 0 4px;font-weight:900}
-.s-vol .card .k{font-size:26px;color:var(--mute);margin:0 0 20px}
-.s-vol .card p.d{font-size:30px;margin:0 0 26px}
-.s-vol .bits{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin:0 0 20px}
-.s-vol .bits span{height:58px;border-radius:10px;background:var(--bg3);display:grid;place-items:center;font:800 30px ui-monospace,Consolas,monospace;color:var(--ink);transition:background .25s,color .25s,opacity .25s}
-.s-vol .r .bits span.v{background:rgba(239,59,51,.22);color:#ffd9d6}
-.s-vol .b .bits span.v{background:rgba(61,123,255,.22);color:#dbe6ff}
-.s-vol .bits span.x{color:#4a5462}
-.s-vol .st{font-size:27px;font-weight:700;margin:0}
-.s-vol.off .card.r{filter:brightness(.55) saturate(.6)}
-.s-vol .ctl{justify-content:flex-start}
-.s-vol .pw{display:inline-flex;align-items:center;gap:14px}
-.s-vol .led{width:22px;height:22px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green);transition:background .3s,box-shadow .3s}
-.s-vol.off .led{background:#3a4350;box-shadow:none}
+.s-vol .two{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin:10px 0 30px}
+.s-vol .card{background:var(--bg2);border:2px solid var(--line);border-top:10px solid;padding:36px 46px 30px;transition:filter .5s}
+.s-vol .card h3{font:700 50px "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 2px}
+.s-vol .card .k{font-size:25px;color:var(--mute);margin:0 0 14px}
+.s-vol .card p.d{font-size:29px;margin:0 0 22px}
+.s-vol .bits{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin:0 0 18px}
+.s-vol .bits span{height:60px;border:2px solid var(--line);background:#120d08;display:grid;place-items:center;font:700 30px "Chakra Petch",monospace;color:var(--ink);transition:background .25s,color .25s,border-color .25s}
+.s-vol .r .bits span.v{background:rgba(239,59,51,.18);border-color:rgba(239,59,51,.55);color:#ffd9d6}
+.s-vol .b .bits span.v{background:rgba(77,141,255,.16);border-color:rgba(77,141,255,.5);color:#dbe6ff}
+.s-vol .bits span.wr{animation:wr .35s ease-out}
+@keyframes wr{from{background:var(--amber);color:#0b0a08}}
+.s-vol .bits span.x{color:#4a3d2e}
+.s-vol .bits span.die{animation:die .45s steps(2)}
+@keyframes die{0%{background:#ef3b33;color:#fff}50%{background:transparent}75%{background:#ef3b33}}
+.s-vol .st{font-size:26px;font-weight:700;margin:0}
+.s-vol .lost{font:600 22px "Chakra Petch",sans-serif;color:var(--red);margin:6px 0 0;min-height:28px}
+.s-vol.off .card.r{filter:brightness(.6) saturate(.7)}
+.s-vol .ctl{gap:22px}
+.sw{display:inline-flex;align-items:center;gap:18px;background:none;border:0;color:var(--ink);font:700 26px "Chakra Petch",sans-serif;cursor:pointer;padding:6px 0;text-transform:uppercase;letter-spacing:.04em}
+.sw .tr{width:110px;height:56px;border-radius:30px;background:#2a2219;border:2px solid var(--line);position:relative;transition:background .3s,border-color .3s}
+.sw .tr::after{content:"";position:absolute;top:5px;left:5px;width:42px;height:42px;border-radius:50%;background:#6b5a44;transition:left .3s,background .3s,box-shadow .3s}
+.sw[aria-checked=true] .tr{background:rgba(47,191,113,.22);border-color:var(--green)}
+.sw[aria-checked=true] .tr::after{left:57px;background:var(--green);box-shadow:0 0 18px var(--green)}
+.sw:focus-visible{outline:4px solid var(--amber);outline-offset:4px}
 
 
-.s-ram .grid{display:grid;grid-template-columns:700px 1fr;gap:70px;flex:1}
+.s-ram .grid{display:grid;grid-template-columns:640px 1fr;gap:60px;flex:1}
 .s-ram dl{margin:0}
-.s-ram dt{font-size:24px;font-weight:700;color:var(--red);margin:0 0 4px}
-.s-ram dd{margin:0 0 20px;font-size:29px;line-height:1.4}
-.s-ram img{width:100%;height:96px;object-fit:cover;border-radius:14px;display:block}
-.s-ram .cap{margin:6px 0 14px;font-size:19px}
-.s-ram .demo{background:var(--bg2);border-radius:22px;padding:18px 24px}
-.s-ram .demo h3{font-size:26px;margin:0 0 14px;font-weight:800}
-.s-ram .cells{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:12px 0 8px}
-.s-ram .cells button{height:46px;border-radius:9px;border:2px solid transparent;background:var(--bg3);color:var(--mute);font:600 17px ui-monospace,Consolas,monospace;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
-.s-ram .cells button.scan{background:#3a2422;color:#ffd9d6}
-.s-ram .cells button.hit{background:var(--red);color:#fff;border-color:#ffb3ad}
+.s-ram dt{font:700 23px "Chakra Petch",sans-serif;color:var(--red);margin:0 0 4px;text-transform:uppercase;letter-spacing:.05em}
+.s-ram dd{margin:0 0 22px;font-size:28px;line-height:1.4}
+.s-ram img{width:100%;height:80px;object-fit:cover;display:block;border:2px solid var(--line)}
+.s-ram .cap{margin:6px 0 12px;font-size:18px}
+.s-ram .demo{background:var(--bg2);border:2px solid var(--line);padding:18px 22px}
+.s-ram .demo h3{font:700 26px "Chakra Petch",sans-serif;margin:0 0 12px;text-transform:uppercase;letter-spacing:.03em}
+.s-ram .lane{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:start;margin:0 0 10px}
+.s-ram .lane>b{font:700 24px "Chakra Petch",sans-serif;text-transform:uppercase;padding-top:4px;line-height:1.15}
+.s-ram .lane>b small{display:block;font:600 18px Figtree,sans-serif;color:var(--mute);text-transform:none}
+.s-ram .cells{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.s-ram .cells button{height:40px;border:2px solid var(--line);background:#120d08;color:var(--mute);font:600 15px ui-monospace,Consolas,monospace;cursor:pointer;padding:0;transition:background .15s}
+.s-ram .cells button:hover{border-color:var(--cu)}
+.s-ram .cells button.hit{background:var(--red);color:#fff;border-color:#ffb3ad;box-shadow:0 0 14px rgba(239,59,51,.6)}
 .s-ram .cells button:focus-visible{outline:3px solid var(--amber)}
+.s-ram .tape{position:relative;display:grid;grid-template-columns:repeat(32,1fr);gap:2px;height:46px;padding:4px;background:#2a2219;border:2px solid var(--line);border-radius:23px}
+.s-ram .tape i{background:#4a3b2a}
+.s-ram .tape i.scan{background:#7a3a24}
+.s-ram .tape i.hit{background:var(--red);box-shadow:0 0 12px rgba(239,59,51,.7)}
+.s-ram .head{position:absolute;top:-10px;bottom:-10px;left:0;width:4px;margin-left:-2px;background:var(--amber);box-shadow:0 0 10px var(--amber);transition:left .07s linear}
+.s-ram .res{font-size:22px;color:var(--mute);margin:6px 0 0;min-height:30px}
+.s-ram .res b{color:var(--ink)}
+.s-ram .ctl{margin-top:6px}
+.s-ram .tgt{font:700 26px "Chakra Petch",sans-serif;color:var(--amber)}
 
 
-.s-sd .two{display:grid;grid-template-columns:1fr 1fr;gap:44px;flex:1}
-.s-sd .col{background:var(--bg2);border-radius:26px;padding:30px 40px;display:flex;flex-direction:column}
-.s-sd h3{font-size:44px;margin:0 0 2px;font-weight:900}
-.s-sd .use{font-size:24px;color:var(--mute);margin:0 0 6px}
-.s-sd svg{display:block;width:100%;height:250px;margin:0 0 8px}
+.s-sd .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1}
+.s-sd .col{background:var(--bg2);border:2px solid var(--line);padding:24px 36px;display:flex;flex-direction:column}
+.s-sd h3{font:700 42px "Chakra Petch",sans-serif;margin:0 0 2px;text-transform:uppercase}
+.s-sd h3 span{font:600 26px Figtree,sans-serif;color:var(--mute);text-transform:none}
+.s-sd .use{font-size:23px;color:var(--mute);margin:0 0 4px}
+.s-sd svg{display:block;width:100%;height:220px;margin:0 0 6px}
 .s-sd .wire{fill:none;stroke-width:7;stroke-linecap:round;transition:stroke .3s}
-.s-sd .w1{stroke:var(--amber)}.s-sd .w0{stroke:#3a4350}.s-sd .woff{stroke:#2a313b;stroke-dasharray:10 10}
-.s-sd .gate{fill:#1e2530;stroke:#c9d2de;stroke-width:5}
-.s-sd .nodeval{font:900 40px Figtree,sans-serif;text-anchor:middle}
-.s-sd .lbl{font:700 22px Figtree,sans-serif;fill:#9aa3b0;text-anchor:middle}
-.s-sd .ctl{margin:4px 0 10px}
-.s-sd .btn{font-size:21px;padding:9px 18px}
-.s-sd ul{margin:8px 0 0;padding-left:28px}
-.s-sd li{font-size:25px;margin:0 0 4px;line-height:1.35}
-.s-sd .readout{font-size:23px;margin:0;min-height:32px}
-.s-sd .flash{animation:flash .6s ease-out}
+.s-sd .w1{stroke:var(--amber)}.s-sd .w0{stroke:#3a3024}.s-sd .woff{stroke:#2a2219;stroke-dasharray:10 10}
+.s-sd .sig{fill:none;stroke:#fff6dd;stroke-width:9;stroke-linecap:round;stroke-dasharray:40 2000;stroke-dashoffset:40;opacity:0}
+.s-sd .sig.go{animation:sig .7s ease-out}
+@keyframes sig{0%{opacity:1;stroke-dashoffset:40}100%{opacity:1;stroke-dashoffset:-560}}
+.s-sd .gate{fill:#1a140d;stroke:#d8cdbd;stroke-width:5}
+.s-sd .nodeval{font:700 40px "Chakra Petch",sans-serif;text-anchor:middle}
+.s-sd .lbl{font:600 21px Figtree,sans-serif;fill:#a3998b;text-anchor:middle}
+.s-sd .ctl{margin:2px 0 8px;gap:10px}
+.s-sd .btn{font-size:20px;padding:8px 16px}
+.s-sd .btn[hidden]{display:none}
+.s-sd #dcPump{background:#3a1512;border-color:var(--red);color:#ffd9d6}
+.s-sd ul{margin:6px 0 0;padding-left:26px}
+.s-sd li{font-size:23px;margin:0 0 2px;line-height:1.35}
+.s-sd .readout{font-size:22px;margin:0;min-height:30px}
+.s-sd .score{font:600 22px "Chakra Petch",sans-serif;color:var(--amber);margin:0;min-height:30px}
+.s-sd .score[hidden]{display:none}
+.bad{color:var(--red);font-weight:800}
 @keyframes flash{from{opacity:1}to{opacity:0}}
+
+
+.s-ddr .wrap{display:grid;grid-template-columns:1fr 330px;gap:56px;flex:1;margin-top:10px}
+.s-ddr table{border-collapse:collapse;width:100%;font-size:28px}
+.s-ddr th{text-align:left;font:600 20px "Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);padding:0 18px 12px;border-bottom:2px solid var(--cu)}
+.s-ddr td{padding:10px 18px;border-bottom:1px solid #2a2219}
+.s-ddr td.n,.s-ddr th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s-ddr td:first-child{font-weight:800}
+.s-ddr tr.now td{background:rgba(239,59,51,.12)}
+.s-ddr tr.now td:first-child{color:var(--red)}
+.s-ddr .exp{font-size:24px;color:var(--mute);margin:14px 0 0;line-height:1.4}
+.s-ddr tbody tr{opacity:1}
+.slide.on.s-ddr tbody tr{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.slide.on.s-ddr tbody tr:nth-child(1){animation-delay:.3s}.slide.on.s-ddr tbody tr:nth-child(2){animation-delay:.45s}.slide.on.s-ddr tbody tr:nth-child(3){animation-delay:.6s}.slide.on.s-ddr tbody tr:nth-child(4){animation-delay:.75s}.slide.on.s-ddr tbody tr:nth-child(5){animation-delay:.9s}
+.clk{margin-top:12px;background:var(--bg2);border:2px solid var(--line);padding:12px 22px 14px}
+.clk svg{display:block;width:100%;height:136px}
+.ddrRun{animation:ddrRun 2s linear infinite}
+@keyframes ddrRun{to{transform:translateX(-240px)}}
+.clk .ctl{gap:16px;margin-top:6px}
+.clk label{font:700 22px "Chakra Petch",sans-serif;text-transform:uppercase;color:var(--amber)}
+.clk input[type=range]{flex:1;min-width:200px;accent-color:#e8b04a;height:36px}
+.clk .readout{font-size:22px}
+.clk .std{font:600 20px "Chakra Petch",sans-serif;color:var(--cu)}
+.s-ddr img{width:330px;height:420px;object-fit:cover;object-position:top;border-radius:14px;display:block}
 
 
 .s-full .sim{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;margin:10px 0 26px}
@@ -102,137 +158,300 @@ header h1{font-size:17px;margin:0;font-weight:800;line-height:1.2}
 .s-full .box h3{font-size:38px;margin:0 0 6px;font-weight:900}
 .s-full .box .sub{font-size:24px;color:var(--mute);margin:0 0 18px}
 .s-full .cap{display:flex;height:110px;border-radius:14px;background:var(--bg3);overflow:hidden;gap:3px;padding:3px}
-.s-full .blk{border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#0e1116;white-space:nowrap;overflow:hidden;animation:pop .35s cubic-bezier(.2,1.2,.4,1) both;padding:0 6px}
+.s-full .blk{border:0;cursor:pointer;font-family:Figtree,sans-serif;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#0e1116;white-space:nowrap;overflow:hidden;animation:pop .35s cubic-bezier(.2,1.2,.4,1) both;padding:0 6px}
 .s-full .pf{display:flex;flex-wrap:wrap;gap:8px;min-height:96px;align-content:flex-start}
 .s-full .pf .blk{height:44px;padding:0 14px;opacity:.85}
 .s-full .ctl{margin:0 0 6px}
 .s-full .warn{color:var(--red);font-weight:700}
+.s-full .blk:hover{filter:brightness(1.15)}
+.s-full .blk:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.loadbar{height:10px;background:#2a2219;margin:10px 0 0;overflow:hidden}
+.loadbar[hidden]{display:none}
+.loadbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--cu),var(--amber));transform-origin:left;transform:scaleX(0)}
+@keyframes load{to{transform:scaleX(1)}}
 .s-full .note{margin:0;font-size:28px;max-width:1600px}
 .s-full code{font-family:ui-monospace,Consolas,monospace;font-size:26px;background:var(--bg3);padding:2px 10px;border-radius:8px}
 
+
+.s-romlab .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 24px}
+.s-romlab .tabs button{font:600 26px "Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);background:var(--bg2);border:2px solid var(--line);padding:12px 26px;cursor:pointer;border-radius:4px}
+.s-romlab .tabs button.on{color:#0b0a08;background:var(--blueT);border-color:var(--blueT)}
+.s-romlab .tabs button:focus-visible{outline:4px solid var(--amber);outline-offset:3px}
+.s-romlab .lab{display:grid;grid-template-columns:1fr 560px;gap:50px;align-items:start}
+.s-romlab .bitsx{display:flex;flex-direction:column;gap:34px;transition:filter .4s}
+.s-romlab .bitsx.uv{filter:drop-shadow(0 0 30px rgba(170,120,255,.9)) hue-rotate(40deg)}
+.s-romlab .blkx{background:var(--bg2);border:2px solid var(--line);padding:16px 18px}
+.s-romlab .blkx .bl{display:block;font:600 20px "Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 10px}
+.s-romlab .blkx .row{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.s-romlab .blkx button{height:120px;font:700 56px "Chakra Petch",sans-serif;border:2px solid var(--line);cursor:pointer;transition:background .2s,color .2s}
+.s-romlab .blkx button.one{background:rgba(77,141,255,.16);border-color:rgba(77,141,255,.5);color:#dbe6ff}
+.s-romlab .blkx button.zero{background:#120d08;color:#8a7c68}
+.s-romlab .blkx button.lock{cursor:not-allowed}
+.s-romlab .blkx button:focus-visible{outline:3px solid var(--amber)}
+.s-romlab .shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.s-romlab .info{background:var(--bg2);border:2px solid var(--line);border-left:10px solid var(--blue);padding:26px 30px;font-size:30px;line-height:1.45;margin:0 0 20px}
+.s-romlab .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.s-romlab .uvbar{flex-basis:100%;height:12px;background:#2a2219;overflow:hidden}
+.s-romlab .uvbar[hidden]{display:none}
+.s-romlab .uvbar i{display:block;height:100%;background:linear-gradient(90deg,#7c5cff,#c9b8ff);transform-origin:left;transform:scaleX(0)}
+.s-romlab .out{font-size:25px;margin:18px 0 0;min-height:70px;color:var(--ink)}
+.s-romlab .out.bad{color:var(--red)}
+
+
+.s-boot .line{position:relative;margin:30px 0 0;height:330px}
+.s-boot .trk{position:absolute;left:40px;right:40px;top:44px;height:16px;border-radius:8px;background:linear-gradient(90deg,var(--amber),var(--blue) 35%,var(--green) 62%,var(--red))}
+.s-boot .sts{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.s-boot .s{position:relative;padding-top:120px}
+.s-boot .s::before{content:"";position:absolute;left:18px;top:22px;width:60px;height:60px;border-radius:50%;background:var(--bg);border:11px solid var(--ink)}
+.s-boot .s b{display:block;font-size:24px;color:var(--mute);margin-bottom:6px}
+.s-boot .s h3{font-size:31px;margin:0 0 8px;font-weight:800;line-height:1.15}
+.s-boot .s p{font-size:24px;color:var(--mute);margin:0;line-height:1.4}
+.slide.on.s-boot .trk{animation:grow 3.4s linear .4s both}
+.s-boot .pk{position:absolute;top:36px;left:40px;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.15);opacity:0}
+@keyframes travel{0%{left:40px;opacity:1}96%{opacity:1}100%{left:calc(100% - 40px);opacity:0}}
+.slide.on.s-boot .pk{animation:travel 3.4s linear .4s both}
+.slide.on.s-boot .s{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.slide.on.s-boot .s::before{animation:lit .4s both}
+@keyframes lit{from{border-color:#2a323e}}
+.slide.on.s-boot .s:nth-child(1),.slide.on.s-boot .s:nth-child(1)::before{animation-delay:.4s}
+.slide.on.s-boot .s:nth-child(2),.slide.on.s-boot .s:nth-child(2)::before{animation-delay:1.15s}
+.slide.on.s-boot .s:nth-child(3),.slide.on.s-boot .s:nth-child(3)::before{animation-delay:1.9s}
+.slide.on.s-boot .s:nth-child(4),.slide.on.s-boot .s:nth-child(4)::before{animation-delay:2.65s}
+.slide.on.s-boot .s:nth-child(5),.slide.on.s-boot .s:nth-child(5)::before{animation-delay:3.4s}
+.s-boot .s.act::before{border-color:var(--amber);box-shadow:0 0 22px rgba(232,176,74,.8);background:var(--amber)}
+.s-boot .s.act h3{text-shadow:0 0 18px rgba(232,176,74,.5)}
+.bootdemo{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:var(--bg2);border:2px solid var(--line);padding:22px 30px;margin:0}
+.bootdemo .chips{display:flex;gap:18px}
+.chip{width:200px;padding:22px 12px 20px;border:3px solid #4a3926;background:#120d08;text-align:center;font:700 30px "Chakra Petch",sans-serif;text-transform:uppercase;position:relative;transition:border-color .3s,box-shadow .3s}
+.chip small{display:block;font:600 16px Figtree,sans-serif;color:var(--mute);text-transform:none;margin-top:4px}
+.chip.hot{border-color:var(--amber);box-shadow:0 0 22px rgba(232,176,74,.55)}
+.chip.ram .fill{position:absolute;left:0;bottom:0;height:8px;width:var(--p,0%);background:var(--red);transition:width .8s ease}
+.bootdemo .ctl{gap:20px}
+.bootdemo .log{font-size:26px;margin:12px 0 0;line-height:1.4;min-height:72px}
+.bootdemo .log .ok{color:var(--green);font-weight:700}
+.bootSteps{margin:0 0 0 30px;padding:0}
+.bootSteps li{font-size:28px;line-height:1.4;margin:0 0 10px;color:var(--mute)}
+.bootSteps li.done{color:var(--ink)}
+.bootSteps li.act{color:var(--amber);font-weight:700}
+.slide .phone-only{display:none}
+
+
+.slide{background:radial-gradient(1500px 950px at 80% 35%,#18120b 0%,#0b0a08 62%)}
+.slide h2{font-family:"Chakra Petch",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.01em;font-size:60px;line-height:1.05}
+.slide img{border-radius:2px}
+.traces{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:-1}
+.traces .t{fill:none;stroke:#2a2016;stroke-width:6}
+.traces .p{fill:none;stroke:#e8b04a;stroke-width:6;stroke-linecap:round;stroke-dasharray:46 1600;opacity:.7;animation:flow 7s linear infinite}
+.traces .v{fill:#18120b;stroke:#4a3926;stroke-width:4}
+.traces.strong .t{stroke:#3a2c1c}
+.traces.strong .p{opacity:1;filter:drop-shadow(0 0 6px rgba(232,176,74,.7))}
+@keyframes flow{from{stroke-dashoffset:1650}to{stroke-dashoffset:0}}
+/* Titel */
+.s-title .tlbl{font:600 26px "Chakra Petch",sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--cu);margin:0 0 22px}
+.s-title h1{font-family:"Chakra Petch",sans-serif;font-weight:700;text-transform:uppercase;font-size:136px;line-height:.94;letter-spacing:-.005em}
+.s-title h1 em{font-style:normal;color:var(--amber)}
+.s-title h1 .slash{color:var(--cu);font-weight:500}
+.s-title .bar b{border-radius:0;height:10px}
+.s-title .qr{border-radius:4px;border:2px solid var(--cu);background:rgba(11,10,8,.92)}
+.s-title .qr .code{border-radius:2px}
+.s-title .qr h3{font-family:"Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+/* Karten und Kästen: eckig, Kupferkante */
+.s-plan .track{background:linear-gradient(90deg,var(--cu),var(--amber));height:12px;border-radius:0;box-shadow:0 0 14px rgba(232,176,74,.4)}
+.s-plan .stop::before{border-radius:0;border-color:var(--amber);background:#1a140d}
+.s-plan .stop h3{font-family:"Chakra Petch",sans-serif;text-transform:uppercase}
+.s-hier .bar{border-radius:3px;font-family:"Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.s-hier .side div{border-radius:2px;border:2px solid var(--line)}
+.s-lat .bar{border-radius:2px}
+.s-lat .t{font-family:"Chakra Petch",sans-serif}
+.s-lat .nm{font-family:"Chakra Petch",sans-serif;text-transform:uppercase}
+.s-board .ph img{border-radius:2px;border:2px solid var(--line)}
+.s-board .mk{border-radius:2px}
+.s-board .lbl{border-radius:2px;font-family:"Chakra Petch",sans-serif;text-transform:uppercase}
+.s-ddr img{border-radius:2px;border:2px solid var(--line)}
+.s-form img{border-radius:2px!important;border:2px solid var(--line)}
+.s-form h3{font-family:"Chakra Petch",sans-serif;text-transform:uppercase}
+.s-full .box{border-radius:2px;border:2px solid var(--line)}
+.s-full .box h3{font-family:"Chakra Petch",sans-serif;text-transform:uppercase}
+.s-full .cap{border-radius:2px;background:#120d08;border:2px solid var(--line)}
+.s-full .blk{border-radius:2px}
+.s-rom .tl::before{border-radius:0}
+.s-rom .st::before{border-radius:0;border-color:var(--blueT);background:#1a140d}
+.s-rom .st h3{font-family:"Chakra Petch",sans-serif;text-transform:uppercase}
+.s-rom img{border-radius:2px;border:2px solid var(--line)}
+.s-fw img{border-radius:2px;border:2px solid var(--line)}
+.s-fw li{border-radius:2px;border:2px solid var(--line);border-left:10px solid var(--blue)}
+.s-boot .trk{border-radius:0;height:12px;background:linear-gradient(90deg,var(--cu),var(--amber))}
+.s-boot .s::before{border-radius:0;border-color:#d8cdbd;background:#1a140d}
+.s-boot .s h3{font-family:"Chakra Petch",sans-serif;text-transform:uppercase}
+.s-boot .pk{border-radius:0;background:var(--amber);box-shadow:0 0 18px rgba(232,176,74,.8)}
+.s-cmp th{font-family:"Chakra Petch",sans-serif;text-transform:uppercase}
+.s-cmp td{border-top-color:#2a2219}
+.s-end h2{font-family:"Chakra Petch",sans-serif;text-transform:uppercase;color:var(--amber)}
+.s-end .bar b{border-radius:0!important}
+.s-src h3{font-family:"Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.06em}
+#ui button,#count{font-family:"Chakra Petch",sans-serif}
+
 /* Anpassungen für Handy und Tablet */
-.aud .two,.aud .sim{grid-template-columns:1fr!important;gap:30px!important;margin:0 0 28px!important}
-.aud .btn{font-size:32px;padding:18px 26px;border-radius:16px}
+.aud .two,.aud .sim,.aud .lab,.aud .grid,.aud .bootdemo{grid-template-columns:1fr!important;gap:30px!important;margin:0 0 28px!important}
+.aud .btn{font-size:30px;padding:18px 24px}
 .aud .ctl{gap:16px}
 .aud .readout{font-size:30px;line-height:1.4}
 .aud p,.aud li{font-size:30px;line-height:1.4}
 .aud .hintline{display:none}
+.sw{font-size:32px}
 .s-vol .card{padding:40px 40px 36px}
 .s-vol .card p.d{font-size:32px}
+.s-vol .bits span{height:70px;font-size:34px}
 .s-ram .demo{padding:28px}
 .s-ram .demo h3{font-size:34px}
-.s-ram .cells button{height:72px;font-size:24px;border-radius:12px}
+.s-ram .lane{grid-template-columns:1fr!important;gap:10px!important}
+.s-ram .cells button{height:72px;font-size:24px}
+.s-ram .tape{height:60px}
+.s-ram .res{font-size:28px}
 .s-sd .col{padding:34px 36px}
-.s-sd .btn{font-size:30px;padding:16px 22px}
+.s-sd h3{font-size:46px}
+.s-sd .btn{font-size:28px;padding:16px 20px}
 .s-sd .readout{font-size:28px;min-height:84px}
+.s-sd .score{font-size:28px}
 .s-sd li{font-size:28px}
+.s-sd svg{height:250px}
+.clk svg{height:200px}
+.clk input[type=range]{min-width:100%;height:60px}
+.clk label{font-size:30px}
+.clk .std{font-size:28px}
 .s-full .blk{font-size:22px}
-.s-full .pf .blk{height:56px}
-.s-full .note{font-size:30px}
-footer{font-size:12px;color:#6c7685;text-align:center;padding:0 16px 30px}
+.s-full .cap{height:130px}
+.s-full .pf .blk{height:60px}
+.s-full .box h3{font-size:42px}
+.s-romlab .tabs button{font-size:28px;padding:16px 20px}
+.s-romlab .blkx button{height:110px;font-size:50px}
+.s-romlab .info{font-size:30px}
+.s-romlab .out{font-size:30px}
+.bootdemo .chips{justify-content:space-between}
+.chip{width:236px;font-size:32px}
+.chip small{font-size:20px}
+.bootSteps li{font-size:30px}
+.bootdemo .log{font-size:30px}
+#demos>.aud{padding:0 6px}
+.aud .bootdemo .log{display:none}
+footer{font-size:12px;color:#7a6c5a;text-align:center;padding:0 16px 30px}
 </style>
 </head>
 <body>
 <header>
-  <div><div class="bars" aria-hidden="true"><b style="background:var(--red)"></b><b style="background:var(--amber)"></b><b style="background:var(--blue)"></b><b style="background:var(--green)"></b></div><h1>Speicherarten: RAM / ROM</h1></div>
+  <div><div class="bars"><b style="background:var(--red)"></b><b style="background:var(--amber)"></b><b style="background:var(--blue)"></b><b style="background:var(--green)"></b></div>
+  <h1>Speicherarten: <em>RAM</em> / <em>ROM</em></h1></div>
   <span id="st"><i></i><span id="stt">Verbinde …</span></span>
 </header>
 <p id="now"></p>
 <div id="wait">
-  <div class="dots" aria-hidden="true"><span style="background:var(--red)"></span><span style="background:var(--amber)"></span><span style="background:var(--blue)"></span><span style="background:var(--green)"></span></div>
-  <h2 id="wt">Warte auf die Präsentation …</h2>
-  <p id="wp">Sobald eine Folie zum Ausprobieren kommt, erscheint sie hier automatisch. Die Seite einfach offen lassen.</p>
+  <div class="chipwait"></div>
+  <h2 id="wt">Verbinde mit der Präsentation …</h2>
+  <p>Sobald vorne eine Folie zum Ausprobieren kommt, erscheint sie hier automatisch. Lass die Seite einfach offen.</p>
 </div>
 <div id="demos">
-  <section class="aud s-vol" data-demo="vol" hidden>
-    <h2>Was passiert ohne Strom?</h2>
-    <p class="lead">Schalte den Strom aus und wieder ein.</p>
-    <div class="two seq">
-    <div class="card r" style="border-color:var(--red)">
+<section class="aud s-vol" data-demo="vol" hidden>
+  <h2>Flüchtig oder nicht flüchtig?</h2>
+  <p class="lead">Schalte den Strom aus und wieder ein.</p>
+  <div class="two seq">
+    <div class="card r" style="border-top-color:var(--red)">
       <h3 class="red">flüchtig</h3>
       <p class="k">volatile – z. B. RAM</p>
       <p class="d">Die Daten gehen nach dem <b>Abschalten der Stromzufuhr verloren</b>.</p>
       <div class="bits" id="volRam"></div>
       <p class="st" id="volRamSt">Daten vorhanden</p>
+      <p class="lost" id="volLost"></p>
     </div>
-    <div class="card b" style="border-color:var(--blue)">
+    <div class="card b" style="border-top-color:var(--blue)">
       <h3 class="blue">nicht flüchtig</h3>
       <p class="k">non-volatile – z. B. ROM, Flash, SSD</p>
       <p class="d">Der Speicher <b>hält seine Daten auch ohne Strom</b>.</p>
       <div class="bits" id="volRom"></div>
       <p class="st" id="volRomSt">Daten vorhanden</p>
+      <p class="lost"></p>
     </div>
   </div>
   <div class="ctl ia in">
-    <span class="pw"><span class="led"></span><button class="btn" id="volPwr">Strom ausschalten</button></span>
+    <button class="sw" id="volPwr" role="switch" aria-checked="true"><span class="tr"></span><span class="lbl">Strom an</span></button>
     <button class="btn" id="volLoad" disabled>RAM neu beschreiben</button>
     <p class="hintline">Zum Ausprobieren: Strom aus- und wieder einschalten.</p>
   </div>
-  </section>
-  <section class="aud s-ram" data-demo="ram" hidden>
-    <h2>Wahlfreier Zugriff</h2>
-    <p class="lead">Tippe auf eine Adresse – einmal im RAM-Modus, einmal sequenziell.</p>
-    <div class="demo ia">
-        <h3>Ausprobieren: Adresse anklicken</h3>
-        <div class="ctl"><button class="btn on" id="ramRand">Wahlfreier Zugriff (RAM)</button><button class="btn" id="ramSeq">Sequenziell (z. B. Magnetband)</button></div>
-        <div class="cells" id="ramCells"></div>
-        <p class="readout" id="ramOut">Klick auf eine Zelle.</p>
+</section>
+<section class="aud s-ram" data-demo="ram" hidden>
+  <h2>RAM gegen Magnetband</h2>
+  <p class="lead">Tippe eine Adresse an oder lass eine zufällige suchen.</p>
+  <div class="demo ia">
+        <h3>Wettrennen: RAM gegen Magnetband</h3>
+        <div class="lane"><b class="red">RAM<small>wahlfrei – Adresse antippen</small></b><div><div class="cells" id="ramGrid"></div><p class="res" id="ramOutR">–</p></div></div>
+        <div class="lane"><b>Band<small>sequenziell</small></b><div><div class="tape" id="ramTape"></div><p class="res" id="ramOutT">–</p></div></div>
+        <div class="ctl"><button class="btn" id="ramGo">Zufallsadresse suchen</button><span class="readout">Gesucht: <span class="tgt" id="ramTarget">–</span></span></div>
       </div>
-  </section>
-  <section class="aud s-sd" data-demo="sd" hidden>
-    <h2>SRAM und DRAM</h2>
-    <p class="lead">Speichere ein Bit im Flipflop. Schalte beim DRAM den Refresh aus und beobachte die Ladung.</p>
-    <div class="two seq">
-    <div class="col ia" style="border-top:12px solid var(--amber)">
-      <h3 class="amber">SRAM <span style="font-size:28px;color:var(--mute);font-weight:600">statisch · Flipflop</span></h3>
-      <p class="use">Einsatz: Cache und Register im Prozessor</p>
+</section>
+<section class="aud s-sd" data-demo="sd" hidden>
+  <h2>SRAM und DRAM</h2>
+  <p class="lead">Speichere ein Bit im Flipflop – und halte die Ladung im Kondensator über der Schwelle.</p>
+  <div class="two seq">
+    <div class="col ia" style="border-top:10px solid var(--amber)">
+      <h3 class="amber">SRAM <span>statisch · Flipflop</span></h3>
+      <p class="use">Einsatz: Cache im Prozessor</p>
       <svg viewBox="0 0 700 250" aria-label="Flipflop aus zwei über Kreuz verbundenen Invertern mit den Knoten Q und Q-quer">
         <path id="ffWq" class="wire w1" d="M410 70 H520 V180 H410"/>
         <path id="ffWn" class="wire w0" d="M290 180 H180 V70 H290"/>
+        <path id="ffSig" class="sig" d="M410 70 H520 V180 H410"/>
         <path class="gate" d="M290 35 L290 105 L390 70 Z"/><circle class="gate" cx="400" cy="70" r="10"/>
         <path class="gate" d="M410 145 L410 215 L310 180 Z"/><circle class="gate" cx="300" cy="180" r="10"/>
-        <circle id="ffQc" cx="560" cy="125" r="38" fill="#1e2530" stroke="#ffb400" stroke-width="5"/>
-        <text id="ffQ" class="nodeval" x="560" y="139" fill="#ffb400">1</text>
-        <circle id="ffNc" cx="140" cy="125" r="38" fill="#1e2530" stroke="#3a4350" stroke-width="5"/>
-        <text id="ffN" class="nodeval" x="140" y="139" fill="#9aa3b0">0</text>
+        <circle id="ffQc" cx="560" cy="125" r="38" fill="#1a140d" stroke="#e8b04a" stroke-width="5"/>
+        <text id="ffQ" class="nodeval" x="560" y="139" fill="#e8b04a">1</text>
+        <circle id="ffNc" cx="140" cy="125" r="38" fill="#1a140d" stroke="#3a3024" stroke-width="5"/>
+        <text id="ffN" class="nodeval" x="140" y="139" fill="#a3998b">0</text>
         <text class="lbl" x="560" y="200">Q</text><text class="lbl" x="140" y="200">Q̄</text>
-        <text class="lbl" x="340" y="28">Inverter A</text><text class="lbl" x="360" y="245">Inverter B</text>
+        <text class="lbl" x="340" y="26">Inverter A</text><text class="lbl" x="360" y="245">Inverter B</text>
       </svg>
       <div class="ctl"><button class="btn" id="ffSet">1 speichern</button><button class="btn" id="ffReset">0 speichern</button><button class="btn" id="ffPwr">Strom aus</button></div>
-      <p class="readout" id="ffOut">Gespeichert: <b>1</b> – die beiden Inverter halten sich gegenseitig.</p>
+      <p class="readout" id="ffOut">Gespeichert: <b>1</b> – Q = 1 und Q̄ = 0 halten sich gegenseitig.</p>
       <ul>
         <li><b>6 Transistoren</b> pro Bit (typische 6T-Zelle), <b>kein Refresh</b></li>
         <li>sehr kurze Zugriffszeit, aber <b>teurer pro Bit</b></li>
       </ul>
     </div>
-    <div class="col ia" style="border-top:12px solid var(--red)">
-      <h3 class="red">DRAM <span style="font-size:28px;color:var(--mute);font-weight:600">dynamisch · Kondensator</span></h3>
+    <div class="col ia" style="border-top:10px solid var(--red)">
+      <h3 class="red">DRAM <span>dynamisch · Kondensator</span></h3>
       <p class="use">Einsatz: Arbeitsspeicher (RAM-Module)</p>
       <svg viewBox="0 0 700 250" aria-label="DRAM-Zelle aus Transistor und Kondensator mit sichtbarem Ladestand und Schwelle">
-        <g stroke="#c9d2de" stroke-width="5" fill="none"><path d="M30 120 H190 M310 120 H440"/><path d="M250 30 V85"/></g>
-        <rect x="190" y="85" width="120" height="70" rx="12" fill="#1e2530" stroke="#c9d2de" stroke-width="5"/>
-        <text class="lbl" x="250" y="127" fill="#eef1f5" style="fill:#eef1f5">Transistor</text>
+        <g stroke="#d8cdbd" stroke-width="5" fill="none"><path d="M30 120 H190 M310 120 H440"/><path d="M250 30 V85"/></g>
+        <rect x="190" y="85" width="120" height="70" rx="6" fill="#1a140d" stroke="#d8cdbd" stroke-width="5"/>
+        <text class="lbl" x="250" y="127" style="fill:#f3ede4">Transistor</text>
         <text class="lbl" x="105" y="105">Bitleitung</text><text class="lbl" x="330" y="40">Wortleitung</text>
-        <rect x="440" y="30" width="100" height="180" rx="12" fill="none" stroke="#ef3b33" stroke-width="5"/>
-        <rect id="dcFill" x="449" y="39" width="82" height="162" rx="7" fill="#ef3b33"/>
-        <line x1="440" y1="120" x2="540" y2="120" stroke="#eef1f5" stroke-width="3" stroke-dasharray="8 7"/>
+        <rect x="440" y="30" width="100" height="180" rx="6" fill="none" stroke="#ef3b33" stroke-width="5"/>
+        <rect id="dcFill" x="449" y="39" width="82" height="162" rx="3" fill="#ef3b33"/>
+        <line x1="440" y1="120" x2="540" y2="120" stroke="#f3ede4" stroke-width="3" stroke-dasharray="8 7"/>
         <text class="lbl" x="600" y="126" style="font-size:19px">Schwelle</text>
         <text class="lbl" x="490" y="240">Kondensator</text>
-        <text id="dcFlash" x="620" y="70" text-anchor="middle" style="font:800 26px Figtree,sans-serif;fill:#ffb400;opacity:0">Refresh</text>
+        <text id="dcFlash" x="620" y="70" text-anchor="middle" style="font:700 26px 'Chakra Petch',sans-serif;fill:#e8b04a;opacity:0">Refresh</text>
       </svg>
-      <div class="ctl"><button class="btn" id="dcW1">1 schreiben</button><button class="btn" id="dcW0">0 schreiben</button><button class="btn on" id="dcRef">Refresh: an</button></div>
+      <div class="ctl"><button class="btn" id="dcW1">1 schreiben</button><button class="btn" id="dcW0">0 schreiben</button><button class="btn" id="dcMode">Modus: automatisch</button><button class="btn" id="dcPump" hidden>Jetzt auffrischen</button></div>
       <p class="readout" id="dcOut">Ladung: <b>100 %</b> · gelesen: <b>1</b></p>
+      <p class="score" id="dcScore" hidden></p>
       <ul>
         <li><b>1 Transistor + 1 Kondensator</b> pro Bit, Ladung fließt ab</li>
         <li>Refresh typisch alle <b>64 ms</b> – hier in Zeitlupe</li>
       </ul>
     </div>
   </div>
-  </section>
-  <section class="aud s-full" data-demo="full" hidden>
-    <h2>Wenn der RAM voll ist</h2>
-    <p class="lead">Öffne nacheinander Programme.</p>
-    <div class="sim ia in">
+</section>
+<section class="aud s-ddr" data-demo="ddr" hidden>
+  <h2>DDR: zwei Übertragungen pro Takt</h2>
+  <p class="lead">Verändere den Takt und sieh, wie sich die Datenrate ändert.</p>
+  <div class="clk ia">
+        <svg id="ddrSvg" viewBox="0 0 1170 140" aria-label="Laufendes Taktsignal: SDR überträgt einmal pro Takt, DDR an steigender und fallender Flanke"></svg>
+        <div class="ctl"><label for="ddrClk">Takt</label><input type="range" id="ddrClk" min="100" max="4400" step="100" value="1600"><span class="readout" id="ddrOut"></span><span class="std" id="ddrStd"></span></div>
+      </div>
+</section>
+<section class="aud s-full" data-demo="full" hidden>
+  <h2>Wenn der RAM voll ist</h2>
+  <p class="lead">Öffne Programme, bis der Arbeitsspeicher voll ist. Tippe dann auf einen ausgelagerten Block.</p>
+  <div class="sim ia in">
     <div class="box" style="border-left:12px solid var(--red)">
       <h3 class="red">Arbeitsspeicher</h3>
       <p class="sub" id="fullUse">Belegt: 0 von 16 GB</p>
@@ -242,11 +461,40 @@ footer{font-size:12px;color:#6c7685;text-align:center;padding:0 16px 30px}
       <h3 class="green">Auslagerungsdatei</h3>
       <p class="sub"><code>pagefile.sys</code> auf der SSD</p>
       <div class="pf" id="fullPf"></div>
+      <div class="loadbar" id="fullLoad" hidden><i></i></div>
     </div>
   </div>
   <div class="ctl ia in"><button class="btn" id="fullOpen">Programm öffnen</button><button class="btn" id="fullReset">Zurücksetzen</button><span class="readout" id="fullOut">Beispielwerte, vereinfachtes Modell, 16 GB RAM.</span></div>
-  <p class="note in">Ist der RAM voll, verschiebt Windows länger nicht genutzte Daten in die Auslagerungsdatei und nennt das <b>„virtueller Arbeitsspeicher“</b>. Das verhindert Abstürze, ist aber <b>deutlich langsamer</b> als echter RAM. Eine Auslagerungsdatei ersetzt keinen RAM.</p>
-  </section>
+</section>
+<section class="aud s-romlab" data-demo="rom" hidden>
+  <h2>ROM-Arten zum Ausprobieren</h2>
+  <p class="lead">Was lässt sich bei welcher ROM-Art ändern – und wie wird gelöscht?</p>
+  <div class="ia in">
+    <div class="tabs" id="romTabs" role="group" aria-label="ROM-Art wählen">
+      <button data-t="mask">Masken-ROM</button><button data-t="prom">PROM</button><button data-t="eprom">EPROM</button><button data-t="eeprom">EEPROM</button><button data-t="flash">Flash</button>
+    </div>
+    <div class="lab">
+      <div class="bitsx" id="romBits"></div>
+      <div>
+        <p class="info" id="romInfo"></p>
+        <div class="acts" id="romActs"></div>
+        <p class="out" id="romOut" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="aud s-boot" data-demo="boot" hidden>
+  <h2>Was passiert beim Einschalten?</h2>
+  <p class="lead">Schalte den PC ein und verfolge, welcher Speicher gerade arbeitet.</p>
+  <div class="bootdemo ia in">
+    <div class="chips"><div class="chip" id="bootFw">Flash<small>UEFI-Firmware</small></div><div class="chip ram" id="bootRam">RAM<small>Arbeitsspeicher</small><span class="fill"></span></div><div class="chip" id="bootSsd">SSD<small>Betriebssystem</small></div></div>
+    <div>
+      <div class="ctl"><button class="btn" id="bootPwr">PC einschalten</button></div>
+      <ol class="bootSteps phone-only"><li>Strom an – der RAM ist leer.</li><li>Die UEFI-Firmware aus dem Flash läuft als Erstes.</li><li>Sie initialisiert und testet die Hardware.</li><li>Der Boot-Manager lädt das Betriebssystem von der SSD in den RAM.</li><li>Betriebssystem und Programme laufen im RAM.</li></ol>
+      <p class="log" id="bootLog"></p>
+    </div>
+  </div>
+</section>
 </div>
 <footer>Mitmach-Seite zur Präsentation von Richard Matz. Es werden keine Daten von dir gespeichert.</footer>
 <script src="live-config.js"></script>
@@ -256,11 +504,11 @@ footer{font-size:12px;color:#6c7685;text-align:center;padding:0 16px 30px}
 {
 const $=id=>document.getElementById(id);
 const secs=[...document.querySelectorAll('.aud')];
-const known={vol:1,ram:1,sd:1,full:1};
+const known={vol:'s-vol',ram:'s-ram',sd:'s-sd',ddr:'s-ddr',full:'s-full',rom:'s-romlab',boot:'s-boot'};
 let cur=null,lastAt=0;
-function fit(){const w=Math.min(innerWidth,1000);$('demos').style.setProperty('--z',Math.min(1.2,(w-28)/820).toFixed(3));}
+function fit(){const w=Math.min(innerWidth,(screen&&screen.width)||innerWidth,1000);$('demos').style.setProperty('--z',Math.min(1.2,(w-28)/820).toFixed(3));}
 addEventListener('resize',fit);fit();
-const hk=d=>window.Demos&&window.Demos['s-'+d];
+const hk=d=>window.Demos&&window.Demos[known[d]];
 function status(t,c){$('stt').textContent=t;$('st').className=c||'';}
 function show(demo){
   if(demo===cur)return;
@@ -280,6 +528,7 @@ function apply(st){
   $('wt').textContent='Gerade gibt es nichts zum Ausprobieren';
   show(known[st.demo]?st.demo:'');
 }
+window.__apply=apply;
 const cfg=window.LIVE_CONFIG||{};
 if(!cfg.url||!cfg.key||!window.supabase){status('Nicht verbunden','err');}
 else{

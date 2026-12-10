@@ -7,53 +7,53 @@
 <title>Steuerung – Speicherarten</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0e1116;--bg2:#161b23;--bg3:#1e2530;--ink:#eef1f5;--mute:#9aa3b0;--red:#ef3b33;--blue:#3d7bff;--blueT:#7ea6ff;--amber:#ffb400;--green:#18b46b;color-scheme:dark}
+:root{--bg:#0b0a08;--bg2:#16110c;--bg3:#221a12;--ink:#f3ede4;--mute:#a3998b;--red:#ef3b33;--blue:#4d8dff;--blueT:#8fb3ff;--amber:#e8b04a;--green:#2fbf71;--cu:#c8873a;--line:#3a2c1c;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid #222a35;background:#0b0e12}
-#st{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
-#st i{width:10px;height:10px;border-radius:50%;background:#5a6472;flex:none}
-#st.ok i{background:var(--green);box-shadow:0 0 0 4px rgba(24,180,107,.18)}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:2px solid var(--line);background:#0b0a08}
+#st{display:flex;align-items:center;gap:8px;font:600 13px "Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);white-space:nowrap}
+#st i{width:10px;height:10px;background:#5a4a36;flex:none}
+#st.ok i{background:var(--green);box-shadow:0 0 0 4px rgba(47,191,113,.18)}
 #st.err i{background:var(--red)}
-#timer{font:700 15px Figtree,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--bg3);border:1px solid #2f3846;border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+#timer{font:700 16px "Chakra Petch",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--bg3);border:2px solid var(--line);border-radius:4px;padding:6px 12px;cursor:pointer;min-height:36px}
 #timer.run{border-color:var(--amber)}
 main{flex:1;overflow:auto;padding:16px 18px 20px}
 .pos{display:flex;align-items:center;gap:10px;margin:0 0 6px}
-#num{font-size:14px;font-weight:700;color:var(--mute)}
-#demo{font-size:12px;font-weight:800;color:#0e1116;background:var(--amber);border-radius:999px;padding:3px 10px}
+#num{font:600 14px "Chakra Petch",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--cu)}
+#demo{font:700 12px "Chakra Petch",sans-serif;letter-spacing:.04em;color:#0b0a08;background:var(--amber);border-radius:2px;padding:3px 10px}
 #demo[hidden]{display:none}
-#ttl{font-size:28px;line-height:1.1;font-weight:900;margin:0 0 14px}
+#ttl{font:700 28px "Chakra Petch",sans-serif;text-transform:uppercase;line-height:1.1;margin:0 0 14px}
 #pts{margin:0;padding:0;list-style:none}
 #pts li{position:relative;padding:0 0 0 20px;margin:0 0 12px;font-size:18px;line-height:1.45}
-#pts li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--red)}
+#pts li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;background:var(--cu)}
 #pts li.do{color:var(--amber);font-weight:600}
 #pts li.do::before{background:var(--amber)}
 #pts b{font-weight:800}
-#nxt{margin:18px 0 0;padding:12px 14px;background:var(--bg2);border-radius:12px;font-size:14px;color:var(--mute)}
+#nxt{margin:18px 0 0;padding:12px 14px;background:var(--bg2);border:2px solid var(--line);border-radius:4px;font-size:14px;color:var(--mute)}
 #nxt b{color:var(--ink)}
 #warn{margin:12px 0 0;font-size:14px;color:var(--red);font-weight:600}
 #warn:empty{display:none}
-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid #222a35;background:#0b0e12}
-nav button{height:92px;border-radius:20px;border:2px solid #2f3846;background:var(--bg3);color:var(--ink);font:900 40px Figtree,sans-serif;cursor:pointer;touch-action:manipulation}
-nav button:active{transform:scale(.97);background:#2a3240}
-nav #next{background:var(--red);border-color:var(--red);color:#fff}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:2px solid var(--line);background:#0b0a08}
+nav button{height:92px;border-radius:6px;border:2px solid #4a3926;background:var(--bg3);color:var(--ink);font:700 40px "Chakra Petch",sans-serif;cursor:pointer;touch-action:manipulation}
+nav button:active{transform:scale(.97);background:#2e2318}
+nav #next{background:var(--amber);border-color:var(--amber);color:#0b0a08;box-shadow:0 0 18px rgba(232,176,74,.3)}
 nav button:disabled{opacity:.35}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .jump{display:flex;align-items:center;gap:8px;margin:18px 0 0}
 .jump label{font-size:13px;color:var(--mute)}
-.jump select{flex:1;font:600 16px Figtree,sans-serif;color:var(--ink);background:var(--bg3);border:1px solid #2f3846;border-radius:10px;padding:10px;min-height:44px}
+.jump select{flex:1;font:600 16px Figtree,sans-serif;color:var(--ink);background:var(--bg3);border:2px solid var(--line);border-radius:4px;padding:10px;min-height:44px}
 #gate{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:24px;z-index:9}
 #gate[hidden]{display:none}
-#gate h1{font-size:26px;margin:0 0 8px;font-weight:900}
+#gate h1{font:700 28px "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 8px}
 #gate p{font-size:15px;color:var(--mute);line-height:1.5;margin:0 0 18px}
-#gate input{width:100%;font:16px Figtree,sans-serif;padding:14px;border-radius:12px;border:1px solid #2f3846;background:var(--bg2);color:var(--ink);margin:0 0 12px}
-#gate button{height:54px;border-radius:14px;border:0;background:var(--red);color:#fff;font:800 18px Figtree,sans-serif;cursor:pointer}
+#gate input{width:100%;font:16px Figtree,sans-serif;padding:14px;border-radius:4px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);margin:0 0 12px}
+#gate button{height:54px;border-radius:6px;border:0;background:var(--amber);color:#0b0a08;font:700 18px "Chakra Petch",sans-serif;text-transform:uppercase;cursor:pointer}
 #gmsg{color:var(--red);font-weight:600;min-height:22px}
-.foot{font-size:12px;color:#6c7685;margin:20px 0 0}
+.foot{font-size:12px;color:#7a6c5a;margin:20px 0 0}
 .foot button{font:600 12px Figtree,sans-serif;color:var(--mute);background:none;border:0;text-decoration:underline;cursor:pointer;padding:8px 0;min-height:36px}
 </style>
 </head>
@@ -71,7 +71,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   <button id="timer" aria-label="Stoppuhr starten oder anhalten">00:00</button>
 </header>
 <main>
-  <div class="pos"><span id="num">Folie – / 17</span><span id="demo" hidden>DEMO · Klasse macht mit</span></div>
+  <div class="pos"><span id="num">Folie – / 18</span><span id="demo" hidden>DEMO · Klasse macht mit</span></div>
   <h1 id="ttl">…</h1>
   <ul id="pts"></ul>
   <p id="warn" role="status"></p>
@@ -102,7 +102,7 @@ const S=[
   '<b>RAM ist flüchtig:</b> Strom aus → Inhalt weg. Deshalb geht nicht gespeicherte Arbeit bei einem Stromausfall verloren.',
   '<b>ROM, Flash und SSD sind nicht flüchtig:</b> Sie behalten ihre Daten ohne Strom.',
   'Deshalb liegt das Programm, das den PC startet (Firmware), in <b>nicht flüchtigem</b> Speicher.',
-  '!Demo: „Strom ausschalten“ → RAM-Bits verschwinden, ROM-Bits bleiben. Wieder einschalten → RAM ist leer.']},
+  '!Demo: Schalter auf „Strom aus“ → RAM-Bits fallen nacheinander aus, ROM-Bits bleiben. Wieder an → RAM ist leer, „RAM neu beschreiben“ füllt ihn neu.']},
  {n:'Speicherhierarchie',p:[
   'Kein Speicher ist gleichzeitig <b>groß, schnell und billig</b> – deshalb mehrere Stufen.',
   '<b>Register</b> (wenige KByte) und <b>Cache aus SRAM</b> (einige MByte) sitzen im Prozessor.',
@@ -119,7 +119,7 @@ const S=[
   'Jede Zelle ist über ihre Adresse <b>direkt</b> erreichbar, nicht der Reihe nach. „Random“ heißt hier „beliebig“, nicht „zufällig“.',
   'Enthält <b>Betriebssystem, geöffnete Programme und ihre Daten</b>.',
   'Der Prozessor greift direkt darauf zu → Größe und Tempo bestimmen, wie schnell sich der PC anfühlt.',
-  '!Demo: Adresse antippen. Wahlfrei = 1 Zugriff. Sequenziell (wie ein Magnetband) = alle Zellen davor werden durchlaufen.']},
+  '!Demo Wettrennen: Adresse antippen oder „Zufallsadresse suchen“. RAM = 1 Zugriff. Das Band muss alle Zellen davor der Reihe nach durchlaufen.']},
  {n:'Wo sitzt der Speicher?',p:[
   'Echtes Desktop-Mainboard: oben links <b>4 RAM-Steckplätze</b>, direkt neben dem <b>Prozessor-Sockel</b>.',
   '<b>Register und Cache</b> sieht man nicht – sie sind im Prozessor eingebaut.',
@@ -131,18 +131,19 @@ const S=[
   '!SRAM-Demo: „1 speichern“ / „0 speichern“ zeigen. Strom aus → weg, danach steht ein undefinierter Wert drin.',
   '<b>DRAM:</b> <b>1 Transistor + 1 Kondensator</b>. Die Ladung fließt ab.',
   '<b>Refresh</b> = Bit auslesen und Kondensator wieder voll laden, typisch <b>alle 64 ms</b>. DRAM ist klein und günstig → <b>Arbeitsspeicher</b>.',
-  '!DRAM-Demo: Refresh ausschalten → Ladung fällt unter die Schwelle → aus der 1 wird eine 0.',
+  '!DRAM-Demo: „Modus: selbst auffrischen“ → rechtzeitig „Jetzt auffrischen“ tippen, sonst fällt die Ladung unter die Schwelle und aus der 1 wird eine 0. Die Klasse kann es am Handy selbst ausprobieren.',
   'Optional: DRAM-Zelle 1966 von Robert Dennard (IBM), erster käuflicher DRAM-Chip 1970: Intel 1103.']},
- {n:'DDR-Generationen',p:[
+ {n:'DDR-Generationen',demo:1,p:[
   'Heutiger Arbeitsspeicher ist <b>DDR-SDRAM</b>. DDR = <b>Double Data Rate</b>.',
   'Daten bei <b>steigender und fallender Taktflanke</b> → doppelte Datenrate ohne höheren Takt (Diagramm: SDR 1×, DDR 2× pro Takt).',
   'Jede Generation: <b>weniger Spannung</b> (2,5 V → 1,1 V), <b>mehr Tempo</b>.',
   '<b>MT/s</b> = Millionen Übertragungen pro Sekunde. Jahr = Veröffentlichung der Norm durch das Gremium <b>JEDEC</b>; im Handel oft später (DDR4 z. B. 2014).',
   'DDR5: Norm 2020 bis 6400 MT/s, 2024 auf bis zu 8800 MT/s erweitert.',
-  'Generationen passen nicht ineinander: <b>Kerbe an anderer Stelle</b> (auch DDR4 vs. DDR5, beide 288 Pins).']},
+  'Generationen passen nicht ineinander: <b>Kerbe an anderer Stelle</b> (auch DDR4 vs. DDR5, beide 288 Pins).',
+  '!Demo: Takt-Regler bewegen. Bei 1600 MHz → 3200 MT/s = DDR4-3200, bei 3200 MHz → 6400 MT/s = DDR5-6400.']},
  {n:'DIMM und SO-DIMM',p:[
   '<b>DIMM</b> (Dual Inline Memory Module) = Desktop-PC, <b>SO-DIMM</b> (Small Outline DIMM) = Laptop und Mini-PC.',
-  'SO-DIMM ist <b>etwa halb so lang</b> (DDR5: ca. 133 mm gegen ca. 68 mm).',
+  'SO-DIMM ist <b>etwa halb so lang</b> (DDR5: ca. 133 mm gegen ca. 70 mm).',
   'Pins: DIMM DDR4/DDR5 = 288 · SO-DIMM DDR4 = 260, DDR5 = 262.',
   'Elektrisch fast gleich, <b>kein Leistungsunterschied</b> – beim Aufrüsten passende Bauform und Generation kaufen.']},
  {n:'Wenn der RAM voll ist',demo:1,p:[
@@ -150,6 +151,7 @@ const S=[
   'Windows lagert länger nicht genutzte Daten in die Datei <b>pagefile.sys</b> auf SSD/HDD aus = <b>„virtueller Arbeitsspeicher“</b>.',
   'Verhindert Abstürze, ist aber <b>deutlich langsamer</b> → der PC wird träge.',
   '!Demo: Programme öffnen, bis die 16 GB voll sind → Teile wandern in die Auslagerungsdatei (Beispielwerte, vereinfacht).',
+  '!Dann einen ausgelagerten Block antippen → er wird sichtbar langsam von der SSD zurückgeholt, dafür wandert anderes raus.',
   'Fazit: Genug RAM ist wichtig – eine Auslagerungsdatei <b>ersetzt keinen RAM</b>.']},
  {n:'ROM – der Festwertspeicher',p:[
   'ROM = <b>Read-Only Memory</b> = Festwertspeicher: <b>nicht flüchtig</b>, im Betrieb wird nur gelesen.',
@@ -160,15 +162,23 @@ const S=[
   '<b>EEPROM:</b> elektrisch löschbar, byteweise.',
   '<b>Flash:</b> elektrisch, <b>blockweise</b> löschbar – steckt in SSD, USB-Stick, Handy und Firmware-Chip.',
   'Flash: 1980 von Fujio Masuoka (Toshiba) erfunden, 1984 vorgestellt.']},
+ {n:'ROM-Arten zum Ausprobieren',demo:1,p:[
+  'Hier zeige ich den Unterschied <b>praktisch</b>: Was lässt sich ändern, und wie wird gelöscht?',
+  '!<b>Masken-ROM</b> antippen: nichts änderbar, Inhalt aus der Fabrik.',
+  '!<b>PROM:</b> kommt leer (alles 1). Bit auf 0 programmieren – geht genau einmal, zurück nie.',
+  '!<b>EPROM:</b> Bits auf 0, zurück auf 1 nur für den <b>ganzen Chip</b> per UV-Licht (echt ca. 20–30 Min., hier Zeitraffer).',
+  '!<b>EEPROM:</b> elektrisch in kleinen Einheiten änderbar, in echt byteweise.',
+  '!<b>Flash:</b> Bits auf 0, löschen nur <b>blockweise</b> – „Block A löschen“ setzt den ganzen Block auf 1.',
+  'Deshalb ist Flash schnell beim Löschen großer Datenmengen → SSD, USB-Stick, Firmware-Chip.']},
  {n:'Firmware im Flash-Chip',p:[
   '<b>Früher:</b> BIOS in einem echten ROM – zum Ändern Chip tauschen oder extern neu programmieren.',
   '<b>Heute:</b> <b>UEFI</b> ersetzt das BIOS und liegt meist in einem <b>NOR-Flash-Chip</b> auf dem Mainboard (Foto: ThinkPad X220).',
   'Weil es Flash ist, kann die Firmware per <b>Update</b> neu beschrieben werden – „Read-Only“ stimmt heute also nur noch halb.',
   'Falls jemand fragt: BIOS = Basic Input/Output System, UEFI = Unified Extensible Firmware Interface.',
   'Ein BIOS-Update <b>nie unterbrechen</b> – im schlimmsten Fall startet das Mainboard danach nicht mehr.']},
- {n:'Was passiert beim Einschalten?',p:[
+ {n:'Was passiert beim Einschalten?',demo:1,p:[
   'Diese Folie zeigt, <b>warum der PC beide Speicher braucht</b>.',
-  '!Die Schritte erscheinen nacheinander – jeden kurz erklären.',
+  '!Die Stationen erscheinen nacheinander. Dann „PC einschalten“ tippen: Die Chips zeigen, welcher Speicher gerade arbeitet.',
   '1. Strom an – der <b>RAM ist leer</b>, weil er flüchtig ist.',
   '2. Die <b>UEFI-Firmware aus dem Flash</b> läuft als Erstes.',
   '3. Sie <b>initialisiert und testet die Hardware</b>.',

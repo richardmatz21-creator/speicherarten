@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Speicherarten: RAM / ROM</title>
-<meta name="claude:search" content="Eine Präsentation mit 17 Folien über Speicherarten im PC: RAM und ROM als operativer Speicher. Man blättert per Pfeiltasten oder Klick durch animierte Folien mit interaktiven Demos (Flipflop, DRAM-Refresh, Auslagerung), Fotos und Sprechernotizen; ein Präsentationsmodus blendet die Bedienung aus. Dunkles Design im Stil eines U-Bahn-Linienplans. Auch: Referat, Slideshow, Vortrag Arbeitsspeicher und Festwertspeicher.">
+<meta name="claude:search" content="Eine Präsentation mit 18 Folien über Speicherarten im PC: RAM und ROM als operativer Speicher. Man blättert per Pfeiltasten oder Klick durch animierte Folien mit interaktiven Demos (Flipflop, DRAM-Refresh, Auslagerung), Fotos und Sprechernotizen; ein Präsentationsmodus blendet die Bedienung aus. Dunkles Design im Stil einer Chip-Makroaufnahme mit Kupfer-Leiterbahnen. Auch: Referat, Slideshow, Vortrag Arbeitsspeicher und Festwertspeicher.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Figtree:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: ruhig, klar, Schulvortrag mit Technik-Anspruch
-   IDEA: ein U-Bahn-Linienplan – Daten fahren von Station zu Station (CPU, Cache, RAM, SSD)
-   PICTURE: echte Fotos (Module, EPROM, Firmware-Chip) + gezeichnete Linien-Diagramme
-   COLOUR and TYPE: Nachtgrund #0e1116, Linienfarben Rot (RAM), Blau (ROM), Amber (Cache), Grün (Massenspeicher); Figtree
-   LAYOUT: 1920×1080-Bühne, skaliert; Titel oben links, Fahrplan-Leiste unten; Warp-Übergang zwischen Folien */
-:root{--bg:#0e1116;--bg2:#161b23;--bg3:#1e2530;--ink:#eef1f5;--mute:#9aa3b0;--red:#ef3b33;--blue:#3d7bff;--blueT:#7ea6ff;--amber:#ffb400;--green:#18b46b;color-scheme:dark}
+/* VOICE: ruhig, präzise, Schulvortrag mit Technik-Anspruch
+   IDEA: Chip-Makro – der Blick durchs Mikroskop auf einen Chip; Strom fließt über Leiterbahnen
+   PICTURE: echte Fotos + Leiterbahnen mit fließenden Impulsen + interaktive Demos
+   COLOUR and TYPE: Schwarz #0b0a08, Kupfer #c8873a, Gold #e8b04a; Rollenfarben Rot (RAM), Blau (ROM), Grün (Massenspeicher); Chakra Petch + Figtree
+   LAYOUT: 1920×1080-Bühne, skaliert; Titel oben links, Bus-Leiste unten; Zoom-Übergang in den Chip */
+:root{--bg:#0b0a08;--bg2:#16110c;--bg3:#221a12;--ink:#f3ede4;--mute:#a3998b;--red:#ef3b33;--blue:#4d8dff;--blueT:#8fb3ff;--amber:#e8b04a;--green:#2fbf71;--cu:#c8873a;--line:#3a2c1c;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;background:#0e1116;overflow:hidden}
+html,body{margin:0;height:100%;background:#0b0a08;overflow:hidden}
 body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -46,10 +46,10 @@ body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);-webkit-font-smoo
 @keyframes pop{from{opacity:0;transform:scale(.4)}}
 @keyframes fadeIn{from{opacity:0}}
 /* Bedienelemente auf den Folien */
-.btn{font:700 24px Figtree,sans-serif;color:var(--ink);background:var(--bg3);border:2px solid #34404f;border-radius:14px;padding:12px 24px;cursor:pointer;transition:background .2s,border-color .2s}
-.btn:hover{border-color:#5a6779}
+.btn{font:600 24px "Chakra Petch",sans-serif;letter-spacing:.02em;color:var(--ink);background:var(--bg3);border:2px solid #4a3926;border-radius:6px;padding:12px 24px;cursor:pointer;transition:background .2s,border-color .2s,box-shadow .2s}
+.btn:hover{border-color:var(--cu)}
 .btn:focus-visible{outline:4px solid var(--amber);outline-offset:3px}
-.btn.on{background:#2b2410;border-color:var(--amber);color:var(--amber)}
+.btn.on{background:#2b2010;border-color:var(--amber);color:var(--amber);box-shadow:0 0 14px rgba(232,176,74,.25)}
 .btn:disabled{opacity:.35;cursor:default}
 .ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .readout{font-size:26px;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -59,29 +59,29 @@ body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);-webkit-font-smoo
 .slide.on .in:nth-child(2){animation-delay:.08s}.slide.on .in:nth-child(3){animation-delay:.16s}.slide.on .in:nth-child(4){animation-delay:.24s}.slide.on .in:nth-child(5){animation-delay:.32s}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}}
 /* Warp-Übergang */
-.warp-out-f{animation:outF .78s cubic-bezier(.6,0,.9,.4) forwards}
+.warp-out-f{animation:outF .8s cubic-bezier(.6,0,.9,.5) forwards}
 .warp-in-f{animation:inF .86s cubic-bezier(.12,.75,.25,1) both}
 .warp-out-b{animation:outB .78s cubic-bezier(.6,0,.9,.4) forwards}
 .warp-in-b{animation:inB .86s cubic-bezier(.12,.75,.25,1) both}
-@keyframes outF{to{transform:translateZ(520px) scale(1.25);filter:blur(16px) brightness(1.6);opacity:0}}
-@keyframes inF{from{transform:translateZ(-900px) scale(.82);filter:blur(18px) brightness(.4);opacity:0}}
-@keyframes outB{to{transform:translateZ(-900px) scale(.82);filter:blur(16px) brightness(.4);opacity:0}}
-@keyframes inB{from{transform:translateZ(520px) scale(1.25);filter:blur(18px) brightness(1.6);opacity:0}}
+@keyframes outF{to{transform:scale(2.3);filter:blur(6px);opacity:0}}
+@keyframes inF{from{transform:scale(.55);opacity:0}}
+@keyframes outB{to{transform:scale(.55);opacity:0}}
+@keyframes inB{from{transform:scale(2.3);filter:blur(6px);opacity:0}}
 /* Fahrplan-Leiste */
 .metro{position:absolute;left:128px;right:128px;bottom:64px;height:60px}
-.metro .ln{position:absolute;left:0;right:0;top:14px;height:8px;border-radius:4px;background:#2a323e}
-.metro .done{position:absolute;left:0;top:14px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--red),var(--amber))}
-.metro i{position:absolute;top:8px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--bg);border:5px solid #2a323e}
-.metro i.p{border-color:var(--amber)}
-.metro i.c{width:30px;height:30px;top:3px;margin-left:-15px;border:7px solid var(--ink);background:var(--red)}
-.metro span{position:absolute;top:36px;font-size:20px;color:var(--mute);white-space:nowrap}
+.metro .ln{position:absolute;left:0;right:0;top:15px;height:6px;background:#2a2219}
+.metro .done{position:absolute;left:0;top:15px;height:6px;background:linear-gradient(90deg,var(--cu),var(--amber));box-shadow:0 0 10px rgba(232,176,74,.45)}
+.metro i{position:absolute;top:7px;width:22px;height:22px;margin-left:-11px;background:#1a140d;border:4px solid #3a2c1c}
+.metro i.p{border-color:var(--cu)}
+.metro i.c{width:30px;height:30px;top:3px;margin-left:-15px;border:5px solid var(--amber);background:var(--amber);box-shadow:0 0 16px rgba(232,176,74,.7)}
+.metro span{position:absolute;top:38px;font:600 19px 'Chakra Petch',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
 /* Bedienung */
 #ui{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;z-index:10;opacity:.35;transition:opacity .2s}
 #ui:hover,#ui:focus-within{opacity:1}
-#ui button{font:600 15px Figtree,sans-serif;color:var(--ink);background:#1b212b;border:1px solid #2f3846;border-radius:10px;min-width:44px;height:44px;padding:0 14px;cursor:pointer}
+#ui button{font:600 15px Figtree,sans-serif;color:var(--ink);background:#1a140d;border:1px solid #3a2c1c;border-radius:10px;min-width:44px;height:44px;padding:0 14px;cursor:pointer}
 #ui button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 #count{font:600 15px Figtree,sans-serif;color:var(--mute);align-self:center;padding:0 6px}
-#notes{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);width:min(900px,92vw);max-height:38vh;overflow:auto;background:rgba(20,25,33,.96);border:1px solid #2f3846;border-radius:14px;padding:18px 22px;font-size:17px;line-height:1.55;color:var(--ink);z-index:9;display:none}
+#notes{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);width:min(900px,92vw);max-height:38vh;overflow:auto;background:rgba(22,17,12,.97);border:1px solid #3a2c1c;border-radius:14px;padding:18px 22px;font-size:17px;line-height:1.55;color:var(--ink);z-index:9;display:none}
 #notes.show{display:block}
 #notes h4{margin:0 0 6px;font-size:13px;color:var(--amber);font-weight:700}
 #hint{position:fixed;left:16px;bottom:18px;font:500 14px Figtree,sans-serif;color:#6c7685;z-index:10}
@@ -92,17 +92,17 @@ body.fs.awake #ui{opacity:.5;pointer-events:auto}
 body.fs:not(.awake){cursor:none}
 body.present #ui,body.present #hint,body.present #notes{display:none!important}
 body.present:not(.awake){cursor:none}
-#toast{position:fixed;left:50%;top:24px;transform:translateX(-50%);background:rgba(20,25,33,.95);border:1px solid #2f3846;border-radius:12px;padding:12px 20px;font:600 16px Figtree,sans-serif;color:var(--ink);z-index:20;opacity:0;pointer-events:none;transition:opacity .3s}
+#toast{position:fixed;left:50%;top:24px;transform:translateX(-50%);background:rgba(22,17,12,.96);border:1px solid #3a2c1c;border-radius:12px;padding:12px 20px;font:600 16px Figtree,sans-serif;color:var(--ink);z-index:20;opacity:0;pointer-events:none;transition:opacity .3s}
 #toast.show{opacity:1}
 #ldot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#5a6472;margin-right:8px;vertical-align:1px}
 #ldot.ok{background:var(--green)}#ldot.err{background:var(--red)}
-#livebox{position:fixed;right:16px;bottom:72px;width:min(360px,92vw);background:#161b23;border:1px solid #2f3846;border-radius:14px;padding:18px;z-index:12;font:500 15px Figtree,sans-serif;color:var(--ink)}
+#livebox{position:fixed;right:16px;bottom:72px;width:min(360px,92vw);background:#16110c;border:1px solid #3a2c1c;border-radius:14px;padding:18px;z-index:12;font:500 15px Figtree,sans-serif;color:var(--ink)}
 #livebox[hidden]{display:none}
 #livebox h4{margin:0 0 12px;font-size:15px}
 #livebox label{display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
-#livebox input{width:100%;font:16px Figtree,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid #2f3846;background:#0e1116;color:var(--ink)}
+#livebox input{width:100%;font:16px Figtree,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid #3a2c1c;background:#0b0a08;color:var(--ink)}
 #livebox .row{display:flex;gap:8px;margin-top:12px}
-#livebox button{font:600 15px Figtree,sans-serif;color:var(--ink);background:#1e2530;border:1px solid #2f3846;border-radius:10px;height:42px;padding:0 14px;cursor:pointer}
+#livebox button{font:600 15px Figtree,sans-serif;color:var(--ink);background:#221a12;border:1px solid #3a2c1c;border-radius:10px;height:42px;padding:0 14px;cursor:pointer}
 #livebox p{font-size:13px;color:var(--mute);margin:12px 0 0;line-height:1.45}
 body.present #livebox{display:none!important}
 </style>
@@ -133,7 +133,7 @@ body.present #livebox{display:none!important}
   <img class="bgimg" src="img/board.jpg" alt="Mainboard eines Desktop-PCs mit vier RAM-Steckplätzen">
   <div class="tx">
     <div class="bar in"><b style="background:var(--red)"></b><b style="background:var(--amber)"></b><b style="background:var(--blue)"></b><b style="background:var(--green)"></b></div>
-    <h1 class="in">Speicherarten:<br>RAM <span class="slash">/</span> ROM</h1>
+    <h1 class="in">Speicherarten:<br><em>RAM</em> <span class="slash">/</span> <em>ROM</em></h1>
     <p class="sub in">der operative Speicher des PCs</p>
     <p class="who in">Richard Matz</p>
   </div>
@@ -179,47 +179,59 @@ body.present #livebox{display:none!important}
 
 <!-- 3 FLÜCHTIG -->
 <style>
-.s-vol .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin:20px 0 34px}
-.s-vol .card{background:var(--bg2);border-radius:28px;padding:44px 52px 40px;border-top:14px solid;transition:filter .5s}
-.s-vol .card h3{font-size:52px;margin:0 0 4px;font-weight:900}
-.s-vol .card .k{font-size:26px;color:var(--mute);margin:0 0 20px}
-.s-vol .card p.d{font-size:30px;margin:0 0 26px}
-.s-vol .bits{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin:0 0 20px}
-.s-vol .bits span{height:58px;border-radius:10px;background:var(--bg3);display:grid;place-items:center;font:800 30px ui-monospace,Consolas,monospace;color:var(--ink);transition:background .25s,color .25s,opacity .25s}
-.s-vol .r .bits span.v{background:rgba(239,59,51,.22);color:#ffd9d6}
-.s-vol .b .bits span.v{background:rgba(61,123,255,.22);color:#dbe6ff}
-.s-vol .bits span.x{color:#4a5462}
-.s-vol .st{font-size:27px;font-weight:700;margin:0}
-.s-vol.off .card.r{filter:brightness(.55) saturate(.6)}
-.s-vol .ctl{justify-content:flex-start}
-.s-vol .pw{display:inline-flex;align-items:center;gap:14px}
-.s-vol .led{width:22px;height:22px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green);transition:background .3s,box-shadow .3s}
-.s-vol.off .led{background:#3a4350;box-shadow:none}
+.s-vol .two{display:grid;grid-template-columns:1fr 1fr;gap:44px;margin:10px 0 30px}
+.s-vol .card{background:var(--bg2);border:2px solid var(--line);border-top:10px solid;padding:36px 46px 30px;transition:filter .5s}
+.s-vol .card h3{font:700 50px "Chakra Petch",sans-serif;text-transform:uppercase;margin:0 0 2px}
+.s-vol .card .k{font-size:25px;color:var(--mute);margin:0 0 14px}
+.s-vol .card p.d{font-size:29px;margin:0 0 22px}
+.s-vol .bits{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin:0 0 18px}
+.s-vol .bits span{height:60px;border:2px solid var(--line);background:#120d08;display:grid;place-items:center;font:700 30px "Chakra Petch",monospace;color:var(--ink);transition:background .25s,color .25s,border-color .25s}
+.s-vol .r .bits span.v{background:rgba(239,59,51,.18);border-color:rgba(239,59,51,.55);color:#ffd9d6}
+.s-vol .b .bits span.v{background:rgba(77,141,255,.16);border-color:rgba(77,141,255,.5);color:#dbe6ff}
+.s-vol .bits span.wr{animation:wr .35s ease-out}
+@keyframes wr{from{background:var(--amber);color:#0b0a08}}
+.s-vol .bits span.x{color:#4a3d2e}
+.s-vol .bits span.die{animation:die .45s steps(2)}
+@keyframes die{0%{background:#ef3b33;color:#fff}50%{background:transparent}75%{background:#ef3b33}}
+.s-vol .st{font-size:26px;font-weight:700;margin:0}
+.s-vol .lost{font:600 22px "Chakra Petch",sans-serif;color:var(--red);margin:6px 0 0;min-height:28px}
+.s-vol.off .card.r{filter:brightness(.6) saturate(.7)}
+.s-vol .ctl{gap:22px}
+.sw{display:inline-flex;align-items:center;gap:18px;background:none;border:0;color:var(--ink);font:700 26px "Chakra Petch",sans-serif;cursor:pointer;padding:6px 0;text-transform:uppercase;letter-spacing:.04em}
+.sw .tr{width:110px;height:56px;border-radius:30px;background:#2a2219;border:2px solid var(--line);position:relative;transition:background .3s,border-color .3s}
+.sw .tr::after{content:"";position:absolute;top:5px;left:5px;width:42px;height:42px;border-radius:50%;background:#6b5a44;transition:left .3s,background .3s,box-shadow .3s}
+.sw[aria-checked=true] .tr{background:rgba(47,191,113,.22);border-color:var(--green)}
+.sw[aria-checked=true] .tr::after{left:57px;background:var(--green);box-shadow:0 0 18px var(--green)}
+.sw:focus-visible{outline:4px solid var(--amber);outline-offset:4px}
 </style>
 <section class="slide s-vol" data-name="Flüchtig?">
   <h2 class="in">Die wichtigste Frage: Was passiert ohne Strom?</h2>
+  <!--D:vol-->
   <div class="two seq">
-    <div class="card r" style="border-color:var(--red)">
+    <div class="card r" style="border-top-color:var(--red)">
       <h3 class="red">flüchtig</h3>
       <p class="k">volatile – z. B. RAM</p>
       <p class="d">Die Daten gehen nach dem <b>Abschalten der Stromzufuhr verloren</b>.</p>
       <div class="bits" id="volRam"></div>
       <p class="st" id="volRamSt">Daten vorhanden</p>
+      <p class="lost" id="volLost"></p>
     </div>
-    <div class="card b" style="border-color:var(--blue)">
+    <div class="card b" style="border-top-color:var(--blue)">
       <h3 class="blue">nicht flüchtig</h3>
       <p class="k">non-volatile – z. B. ROM, Flash, SSD</p>
       <p class="d">Der Speicher <b>hält seine Daten auch ohne Strom</b>.</p>
       <div class="bits" id="volRom"></div>
       <p class="st" id="volRomSt">Daten vorhanden</p>
+      <p class="lost"></p>
     </div>
   </div>
   <div class="ctl ia in">
-    <span class="pw"><span class="led"></span><button class="btn" id="volPwr">Strom ausschalten</button></span>
+    <button class="sw" id="volPwr" role="switch" aria-checked="true"><span class="tr"></span><span class="lbl">Strom an</span></button>
     <button class="btn" id="volLoad" disabled>RAM neu beschreiben</button>
     <p class="hintline">Zum Ausprobieren: Strom aus- und wieder einschalten.</p>
   </div>
-  <aside class="notes">Das ist die Grundunterscheidung für die ganze Präsentation. Hier kann ich es direkt zeigen: Ich schalte den Strom aus – die Bits im RAM verschwinden, die Bits im ROM bleiben. Schalte ich wieder ein, ist der RAM leer und muss neu beschrieben werden. Genau deshalb geht ungespeicherte Arbeit bei einem Stromausfall verloren, und deshalb liegt die Firmware, mit der der PC startet, in einem nicht flüchtigen Speicher.</aside>
+  <!--/D-->
+  <aside class="notes">Das ist die Grundunterscheidung für die ganze Präsentation. Hier zeige ich es direkt: Ich lege den Schalter um – die RAM-Bits fallen nacheinander aus, die ROM-Bits bleiben. Schalte ich wieder ein, ist der RAM leer und muss neu beschrieben werden. Genau deshalb geht ungespeicherte Arbeit bei einem Stromausfall verloren, und deshalb liegt die Firmware, mit der der PC startet, in einem nicht flüchtigen Speicher.</aside>
 </section>
 
 <!-- 4 HIERARCHIE -->
@@ -293,23 +305,35 @@ body.present #livebox{display:none!important}
 
 <!-- 5 RAM -->
 <style>
-.s-ram .grid{display:grid;grid-template-columns:700px 1fr;gap:70px;flex:1}
+.s-ram .grid{display:grid;grid-template-columns:640px 1fr;gap:60px;flex:1}
 .s-ram dl{margin:0}
-.s-ram dt{font-size:24px;font-weight:700;color:var(--red);margin:0 0 4px}
-.s-ram dd{margin:0 0 20px;font-size:29px;line-height:1.4}
-.s-ram img{width:100%;height:96px;object-fit:cover;border-radius:14px;display:block}
-.s-ram .cap{margin:6px 0 14px;font-size:19px}
-.s-ram .demo{background:var(--bg2);border-radius:22px;padding:18px 24px}
-.s-ram .demo h3{font-size:26px;margin:0 0 14px;font-weight:800}
-.s-ram .cells{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;margin:12px 0 8px}
-.s-ram .cells button{height:46px;border-radius:9px;border:2px solid transparent;background:var(--bg3);color:var(--mute);font:600 17px ui-monospace,Consolas,monospace;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
-.s-ram .cells button.scan{background:#3a2422;color:#ffd9d6}
-.s-ram .cells button.hit{background:var(--red);color:#fff;border-color:#ffb3ad}
+.s-ram dt{font:700 23px "Chakra Petch",sans-serif;color:var(--red);margin:0 0 4px;text-transform:uppercase;letter-spacing:.05em}
+.s-ram dd{margin:0 0 22px;font-size:28px;line-height:1.4}
+.s-ram img{width:100%;height:80px;object-fit:cover;display:block;border:2px solid var(--line)}
+.s-ram .cap{margin:6px 0 12px;font-size:18px}
+.s-ram .demo{background:var(--bg2);border:2px solid var(--line);padding:18px 22px}
+.s-ram .demo h3{font:700 26px "Chakra Petch",sans-serif;margin:0 0 12px;text-transform:uppercase;letter-spacing:.03em}
+.s-ram .lane{display:grid;grid-template-columns:170px 1fr;gap:16px;align-items:start;margin:0 0 10px}
+.s-ram .lane>b{font:700 24px "Chakra Petch",sans-serif;text-transform:uppercase;padding-top:4px;line-height:1.15}
+.s-ram .lane>b small{display:block;font:600 18px Figtree,sans-serif;color:var(--mute);text-transform:none}
+.s-ram .cells{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.s-ram .cells button{height:40px;border:2px solid var(--line);background:#120d08;color:var(--mute);font:600 15px ui-monospace,Consolas,monospace;cursor:pointer;padding:0;transition:background .15s}
+.s-ram .cells button:hover{border-color:var(--cu)}
+.s-ram .cells button.hit{background:var(--red);color:#fff;border-color:#ffb3ad;box-shadow:0 0 14px rgba(239,59,51,.6)}
 .s-ram .cells button:focus-visible{outline:3px solid var(--amber)}
+.s-ram .tape{position:relative;display:grid;grid-template-columns:repeat(32,1fr);gap:2px;height:46px;padding:4px;background:#2a2219;border:2px solid var(--line);border-radius:23px}
+.s-ram .tape i{background:#4a3b2a}
+.s-ram .tape i.scan{background:#7a3a24}
+.s-ram .tape i.hit{background:var(--red);box-shadow:0 0 12px rgba(239,59,51,.7)}
+.s-ram .head{position:absolute;top:-10px;bottom:-10px;left:0;width:4px;margin-left:-2px;background:var(--amber);box-shadow:0 0 10px var(--amber);transition:left .07s linear}
+.s-ram .res{font-size:22px;color:var(--mute);margin:6px 0 0;min-height:30px}
+.s-ram .res b{color:var(--ink)}
+.s-ram .ctl{margin-top:6px}
+.s-ram .tgt{font:700 26px "Chakra Petch",sans-serif;color:var(--amber)}
 </style>
 <section class="slide s-ram" data-name="RAM">
   <h2 class="in">RAM – der Arbeitsspeicher</h2>
-  <p class="lead in" style="margin-bottom:28px"><b class="red">R</b>andom-<b class="red">A</b>ccess <b class="red">M</b>emory = Speicher mit wahlfreiem Zugriff</p>
+  <p class="lead in" style="margin-bottom:24px"><b class="red">R</b>andom-<b class="red">A</b>ccess <b class="red">M</b>emory = Speicher mit wahlfreiem Zugriff</p>
   <div class="grid">
     <dl class="seq">
       <div><dt>Wahlfreier Zugriff</dt><dd>Jede Speicherzelle kann über ihre Adresse <b>direkt</b> angesprochen werden – nicht der Reihe nach.</dd></div>
@@ -320,15 +344,17 @@ body.present #livebox{display:none!important}
     <div class="in">
       <img src="img/ddr4.jpg" alt="Grünes DDR4-Speichermodul für Desktop-PCs mit Aufklebern, 4 GB, DDR4-2133, 1,2 Volt">
       <p class="cap">DDR4-Modul für Desktop-PCs (4 GB, DDR4-2133, 1,2 V) · Foto: smial, Free Art License</p>
+      <!--D:ram-->
       <div class="demo ia">
-        <h3>Ausprobieren: Adresse anklicken</h3>
-        <div class="ctl"><button class="btn on" id="ramRand">Wahlfreier Zugriff (RAM)</button><button class="btn" id="ramSeq">Sequenziell (z. B. Magnetband)</button></div>
-        <div class="cells" id="ramCells"></div>
-        <p class="readout" id="ramOut">Klick auf eine Zelle.</p>
+        <h3>Wettrennen: RAM gegen Magnetband</h3>
+        <div class="lane"><b class="red">RAM<small>wahlfrei – Adresse antippen</small></b><div><div class="cells" id="ramGrid"></div><p class="res" id="ramOutR">–</p></div></div>
+        <div class="lane"><b>Band<small>sequenziell</small></b><div><div class="tape" id="ramTape"></div><p class="res" id="ramOutT">–</p></div></div>
+        <div class="ctl"><button class="btn" id="ramGo">Zufallsadresse suchen</button><span class="readout">Gesucht: <span class="tgt" id="ramTarget">–</span></span></div>
       </div>
+      <!--/D-->
     </div>
   </div>
-  <aside class="notes">Random Access heißt wahlfreier Zugriff: Der Prozessor kann jede Zelle direkt über ihre Adresse erreichen. Rechts kann ich das zeigen: Im RAM-Modus wird die angeklickte Adresse sofort in einem Schritt erreicht. Im sequenziellen Modus – so arbeitet zum Beispiel ein Magnetband – muss der Speicher von vorne durchlaufen werden, bis die Adresse erreicht ist. Im Arbeitsspeicher liegen das Betriebssystem, die geöffneten Programme und deren Daten. Weil der Prozessor direkt auf den RAM zugreift, bestimmen Größe und Geschwindigkeit stark, wie schnell sich der PC anfühlt.</aside>
+  <aside class="notes">Random Access heißt wahlfreier Zugriff: Der Prozessor kann jede Zelle direkt über ihre Adresse erreichen. Rechts läuft ein Wettrennen: Ich tippe eine Adresse an oder lasse eine zufällige suchen. Der RAM erreicht sie mit einem einzigen Zugriff. Das Magnetband muss sequenziell arbeiten, also alle Zellen davor der Reihe nach durchlaufen. Im Arbeitsspeicher liegen das Betriebssystem, die geöffneten Programme und deren Daten. Weil der Prozessor direkt auf den RAM zugreift, bestimmen Größe und Geschwindigkeit stark, wie schnell sich der PC anfühlt.</aside>
 </section>
 
 <!-- 6 MAINBOARD -->
@@ -368,81 +394,93 @@ body.present #livebox{display:none!important}
 
 <!-- 7 SRAM vs DRAM -->
 <style>
-.s-sd .two{display:grid;grid-template-columns:1fr 1fr;gap:44px;flex:1}
-.s-sd .col{background:var(--bg2);border-radius:26px;padding:30px 40px;display:flex;flex-direction:column}
-.s-sd h3{font-size:44px;margin:0 0 2px;font-weight:900}
-.s-sd .use{font-size:24px;color:var(--mute);margin:0 0 6px}
-.s-sd svg{display:block;width:100%;height:250px;margin:0 0 8px}
+.s-sd .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;flex:1}
+.s-sd .col{background:var(--bg2);border:2px solid var(--line);padding:24px 36px;display:flex;flex-direction:column}
+.s-sd h3{font:700 42px "Chakra Petch",sans-serif;margin:0 0 2px;text-transform:uppercase}
+.s-sd h3 span{font:600 26px Figtree,sans-serif;color:var(--mute);text-transform:none}
+.s-sd .use{font-size:23px;color:var(--mute);margin:0 0 4px}
+.s-sd svg{display:block;width:100%;height:220px;margin:0 0 6px}
 .s-sd .wire{fill:none;stroke-width:7;stroke-linecap:round;transition:stroke .3s}
-.s-sd .w1{stroke:var(--amber)}.s-sd .w0{stroke:#3a4350}.s-sd .woff{stroke:#2a313b;stroke-dasharray:10 10}
-.s-sd .gate{fill:#1e2530;stroke:#c9d2de;stroke-width:5}
-.s-sd .nodeval{font:900 40px Figtree,sans-serif;text-anchor:middle}
-.s-sd .lbl{font:700 22px Figtree,sans-serif;fill:#9aa3b0;text-anchor:middle}
-.s-sd .ctl{margin:4px 0 10px}
-.s-sd .btn{font-size:21px;padding:9px 18px}
-.s-sd ul{margin:8px 0 0;padding-left:28px}
-.s-sd li{font-size:25px;margin:0 0 4px;line-height:1.35}
-.s-sd .readout{font-size:23px;margin:0;min-height:32px}
-.s-sd .flash{animation:flash .6s ease-out}
+.s-sd .w1{stroke:var(--amber)}.s-sd .w0{stroke:#3a3024}.s-sd .woff{stroke:#2a2219;stroke-dasharray:10 10}
+.s-sd .sig{fill:none;stroke:#fff6dd;stroke-width:9;stroke-linecap:round;stroke-dasharray:40 2000;stroke-dashoffset:40;opacity:0}
+.s-sd .sig.go{animation:sig .7s ease-out}
+@keyframes sig{0%{opacity:1;stroke-dashoffset:40}100%{opacity:1;stroke-dashoffset:-560}}
+.s-sd .gate{fill:#1a140d;stroke:#d8cdbd;stroke-width:5}
+.s-sd .nodeval{font:700 40px "Chakra Petch",sans-serif;text-anchor:middle}
+.s-sd .lbl{font:600 21px Figtree,sans-serif;fill:#a3998b;text-anchor:middle}
+.s-sd .ctl{margin:2px 0 8px;gap:10px}
+.s-sd .btn{font-size:20px;padding:8px 16px}
+.s-sd .btn[hidden]{display:none}
+.s-sd #dcPump{background:#3a1512;border-color:var(--red);color:#ffd9d6}
+.s-sd ul{margin:6px 0 0;padding-left:26px}
+.s-sd li{font-size:23px;margin:0 0 2px;line-height:1.35}
+.s-sd .readout{font-size:22px;margin:0;min-height:30px}
+.s-sd .score{font:600 22px "Chakra Petch",sans-serif;color:var(--amber);margin:0;min-height:30px}
+.s-sd .score[hidden]{display:none}
+.bad{color:var(--red);font-weight:800}
 @keyframes flash{from{opacity:1}to{opacity:0}}
 </style>
 <section class="slide s-sd" data-name="SRAM / DRAM">
   <h2 class="in">Zwei Arten von RAM: SRAM und DRAM</h2>
+  <!--D:sd-->
   <div class="two seq">
-    <div class="col ia" style="border-top:12px solid var(--amber)">
-      <h3 class="amber">SRAM <span style="font-size:28px;color:var(--mute);font-weight:600">statisch · Flipflop</span></h3>
-      <p class="use">Einsatz: Cache und Register im Prozessor</p>
+    <div class="col ia" style="border-top:10px solid var(--amber)">
+      <h3 class="amber">SRAM <span>statisch · Flipflop</span></h3>
+      <p class="use">Einsatz: Cache im Prozessor</p>
       <svg viewBox="0 0 700 250" aria-label="Flipflop aus zwei über Kreuz verbundenen Invertern mit den Knoten Q und Q-quer">
         <path id="ffWq" class="wire w1" d="M410 70 H520 V180 H410"/>
         <path id="ffWn" class="wire w0" d="M290 180 H180 V70 H290"/>
+        <path id="ffSig" class="sig" d="M410 70 H520 V180 H410"/>
         <path class="gate" d="M290 35 L290 105 L390 70 Z"/><circle class="gate" cx="400" cy="70" r="10"/>
         <path class="gate" d="M410 145 L410 215 L310 180 Z"/><circle class="gate" cx="300" cy="180" r="10"/>
-        <circle id="ffQc" cx="560" cy="125" r="38" fill="#1e2530" stroke="#ffb400" stroke-width="5"/>
-        <text id="ffQ" class="nodeval" x="560" y="139" fill="#ffb400">1</text>
-        <circle id="ffNc" cx="140" cy="125" r="38" fill="#1e2530" stroke="#3a4350" stroke-width="5"/>
-        <text id="ffN" class="nodeval" x="140" y="139" fill="#9aa3b0">0</text>
+        <circle id="ffQc" cx="560" cy="125" r="38" fill="#1a140d" stroke="#e8b04a" stroke-width="5"/>
+        <text id="ffQ" class="nodeval" x="560" y="139" fill="#e8b04a">1</text>
+        <circle id="ffNc" cx="140" cy="125" r="38" fill="#1a140d" stroke="#3a3024" stroke-width="5"/>
+        <text id="ffN" class="nodeval" x="140" y="139" fill="#a3998b">0</text>
         <text class="lbl" x="560" y="200">Q</text><text class="lbl" x="140" y="200">Q̄</text>
-        <text class="lbl" x="340" y="28">Inverter A</text><text class="lbl" x="360" y="245">Inverter B</text>
+        <text class="lbl" x="340" y="26">Inverter A</text><text class="lbl" x="360" y="245">Inverter B</text>
       </svg>
       <div class="ctl"><button class="btn" id="ffSet">1 speichern</button><button class="btn" id="ffReset">0 speichern</button><button class="btn" id="ffPwr">Strom aus</button></div>
-      <p class="readout" id="ffOut">Gespeichert: <b>1</b> – die beiden Inverter halten sich gegenseitig.</p>
+      <p class="readout" id="ffOut">Gespeichert: <b>1</b> – Q = 1 und Q̄ = 0 halten sich gegenseitig.</p>
       <ul>
         <li><b>6 Transistoren</b> pro Bit (typische 6T-Zelle), <b>kein Refresh</b></li>
         <li>sehr kurze Zugriffszeit, aber <b>teurer pro Bit</b></li>
       </ul>
     </div>
-    <div class="col ia" style="border-top:12px solid var(--red)">
-      <h3 class="red">DRAM <span style="font-size:28px;color:var(--mute);font-weight:600">dynamisch · Kondensator</span></h3>
+    <div class="col ia" style="border-top:10px solid var(--red)">
+      <h3 class="red">DRAM <span>dynamisch · Kondensator</span></h3>
       <p class="use">Einsatz: Arbeitsspeicher (RAM-Module)</p>
       <svg viewBox="0 0 700 250" aria-label="DRAM-Zelle aus Transistor und Kondensator mit sichtbarem Ladestand und Schwelle">
-        <g stroke="#c9d2de" stroke-width="5" fill="none"><path d="M30 120 H190 M310 120 H440"/><path d="M250 30 V85"/></g>
-        <rect x="190" y="85" width="120" height="70" rx="12" fill="#1e2530" stroke="#c9d2de" stroke-width="5"/>
-        <text class="lbl" x="250" y="127" fill="#eef1f5" style="fill:#eef1f5">Transistor</text>
+        <g stroke="#d8cdbd" stroke-width="5" fill="none"><path d="M30 120 H190 M310 120 H440"/><path d="M250 30 V85"/></g>
+        <rect x="190" y="85" width="120" height="70" rx="6" fill="#1a140d" stroke="#d8cdbd" stroke-width="5"/>
+        <text class="lbl" x="250" y="127" style="fill:#f3ede4">Transistor</text>
         <text class="lbl" x="105" y="105">Bitleitung</text><text class="lbl" x="330" y="40">Wortleitung</text>
-        <rect x="440" y="30" width="100" height="180" rx="12" fill="none" stroke="#ef3b33" stroke-width="5"/>
-        <rect id="dcFill" x="449" y="39" width="82" height="162" rx="7" fill="#ef3b33"/>
-        <line x1="440" y1="120" x2="540" y2="120" stroke="#eef1f5" stroke-width="3" stroke-dasharray="8 7"/>
+        <rect x="440" y="30" width="100" height="180" rx="6" fill="none" stroke="#ef3b33" stroke-width="5"/>
+        <rect id="dcFill" x="449" y="39" width="82" height="162" rx="3" fill="#ef3b33"/>
+        <line x1="440" y1="120" x2="540" y2="120" stroke="#f3ede4" stroke-width="3" stroke-dasharray="8 7"/>
         <text class="lbl" x="600" y="126" style="font-size:19px">Schwelle</text>
         <text class="lbl" x="490" y="240">Kondensator</text>
-        <text id="dcFlash" x="620" y="70" text-anchor="middle" style="font:800 26px Figtree,sans-serif;fill:#ffb400;opacity:0">Refresh</text>
+        <text id="dcFlash" x="620" y="70" text-anchor="middle" style="font:700 26px 'Chakra Petch',sans-serif;fill:#e8b04a;opacity:0">Refresh</text>
       </svg>
-      <div class="ctl"><button class="btn" id="dcW1">1 schreiben</button><button class="btn" id="dcW0">0 schreiben</button><button class="btn on" id="dcRef">Refresh: an</button></div>
+      <div class="ctl"><button class="btn" id="dcW1">1 schreiben</button><button class="btn" id="dcW0">0 schreiben</button><button class="btn" id="dcMode">Modus: automatisch</button><button class="btn" id="dcPump" hidden>Jetzt auffrischen</button></div>
       <p class="readout" id="dcOut">Ladung: <b>100 %</b> · gelesen: <b>1</b></p>
+      <p class="score" id="dcScore" hidden></p>
       <ul>
         <li><b>1 Transistor + 1 Kondensator</b> pro Bit, Ladung fließt ab</li>
         <li>Refresh typisch alle <b>64 ms</b> – hier in Zeitlupe</li>
       </ul>
     </div>
   </div>
-  <aside class="notes">Beide Demos sind live. Links das SRAM: Zwei Inverter sind über Kreuz verbunden. Ist Q gleich 1, macht Inverter B daraus Q-quer gleich 0, und Inverter A macht daraus wieder Q gleich 1 – das Bit hält sich selbst, solange Strom anliegt. Mit „1 speichern“ und „0 speichern“ kippe ich den Zustand. Schalte ich den Strom aus, ist der Inhalt weg; nach dem Einschalten steht ein undefinierter Wert drin, der von winzigen Fertigungsunterschieden abhängt. Rechts das DRAM: Die Ladung im Kondensator fließt ständig ab. Der Refresh liest das Bit regelmäßig aus und lädt den Kondensator wieder voll. Schalte ich den Refresh aus, fällt die Ladung unter die Schwelle und aus der 1 wird eine 0 – das Bit ist verloren. In echt passiert der Refresh typischerweise alle 64 Millisekunden – je nach Generation und Temperatur auch öfter –, hier ist es stark verlangsamt. Hintergrund: Das Prinzip der DRAM-Zelle hat Robert Dennard 1966 bei IBM entwickelt; der erste käufliche DRAM-Chip war 1970 der Intel 1103.</aside>
+  <!--/D-->
+  <aside class="notes">Beide Demos sind live. Links das SRAM: Zwei Inverter sind über Kreuz verbunden. Ist Q gleich 1, macht Inverter B daraus Q-quer gleich 0, und Inverter A macht daraus wieder Q gleich 1 – das Bit hält sich selbst, solange Strom anliegt. Beim Umschalten sieht man den Impuls über die Leitung laufen. Schalte ich den Strom aus, ist der Inhalt weg; nach dem Einschalten steht ein undefinierter Wert drin, der von winzigen Fertigungsunterschieden abhängt. Rechts das DRAM: Die Ladung im Kondensator fließt ständig ab. Im Modus „automatisch“ liest der Refresh das Bit regelmäßig aus und lädt den Kondensator wieder voll. Im Modus „selbst auffrischen“ muss man selbst rechtzeitig auf „Jetzt auffrischen“ tippen – fällt die Ladung vorher unter die Schwelle, wird aus der 1 eine 0. In echt macht das der Speichercontroller automatisch, typischerweise alle 64 Millisekunden – je nach Generation und Temperatur auch öfter. Hintergrund: Das Prinzip der DRAM-Zelle hat Robert Dennard 1966 bei IBM entwickelt; der erste käufliche DRAM-Chip war 1970 der Intel 1103.</aside>
 </section>
 
 <!-- 8 DDR -->
 <style>
 .s-ddr .wrap{display:grid;grid-template-columns:1fr 330px;gap:56px;flex:1;margin-top:10px}
 .s-ddr table{border-collapse:collapse;width:100%;font-size:28px}
-.s-ddr th{text-align:left;font-size:22px;color:var(--mute);font-weight:700;padding:0 18px 14px;border-bottom:2px solid #2a323e}
-.s-ddr td{padding:12px 18px;border-bottom:1px solid #222a35}
+.s-ddr th{text-align:left;font:600 20px "Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);padding:0 18px 12px;border-bottom:2px solid var(--cu)}
+.s-ddr td{padding:10px 18px;border-bottom:1px solid #2a2219}
 .s-ddr td.n,.s-ddr th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .s-ddr td:first-child{font-weight:800}
 .s-ddr tr.now td{background:rgba(239,59,51,.12)}
@@ -451,13 +489,15 @@ body.present #livebox{display:none!important}
 .s-ddr tbody tr{opacity:1}
 .slide.on.s-ddr tbody tr{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
 .slide.on.s-ddr tbody tr:nth-child(1){animation-delay:.3s}.slide.on.s-ddr tbody tr:nth-child(2){animation-delay:.45s}.slide.on.s-ddr tbody tr:nth-child(3){animation-delay:.6s}.slide.on.s-ddr tbody tr:nth-child(4){animation-delay:.75s}.slide.on.s-ddr tbody tr:nth-child(5){animation-delay:.9s}
-.s-ddr .clk{margin-top:14px;background:var(--bg2);border-radius:18px;padding:14px 22px}
-.s-ddr .clk svg{display:block;width:100%;height:150px}
-.s-ddr .dot{transform-box:fill-box;transform-origin:center}
-.slide.on.s-ddr .dot{animation:pop .35s cubic-bezier(.2,1.4,.4,1) both}
-.s-ddr .clkpath{stroke-dashoffset:0}
-.slide.on.s-ddr .clkpath{animation:draw 3.2s linear 1.2s both}
-@keyframes draw{from{stroke-dashoffset:1}}
+.clk{margin-top:12px;background:var(--bg2);border:2px solid var(--line);padding:12px 22px 14px}
+.clk svg{display:block;width:100%;height:136px}
+.ddrRun{animation:ddrRun 2s linear infinite}
+@keyframes ddrRun{to{transform:translateX(-240px)}}
+.clk .ctl{gap:16px;margin-top:6px}
+.clk label{font:700 22px "Chakra Petch",sans-serif;text-transform:uppercase;color:var(--amber)}
+.clk input[type=range]{flex:1;min-width:200px;accent-color:#e8b04a;height:36px}
+.clk .readout{font-size:22px}
+.clk .std{font:600 20px "Chakra Petch",sans-serif;color:var(--cu)}
 .s-ddr img{width:330px;height:420px;object-fit:cover;object-position:top;border-radius:14px;display:block}
 </style>
 <section class="slide s-ddr" data-name="DDR">
@@ -475,7 +515,12 @@ body.present #livebox{display:none!important}
         </tbody>
       </table>
       <p class="cap" style="margin-top:10px">* Norm von 2020; 2024 erweitert auf bis zu 8800 MT/s (JESD79-5C)</p>
-      <div class="clk"><svg id="ddrSvg" viewBox="0 0 1200 150" aria-label="Taktsignal: SDR überträgt einmal pro Takt, DDR an steigender und fallender Flanke"></svg></div>
+      <!--D:ddr-->
+      <div class="clk ia">
+        <svg id="ddrSvg" viewBox="0 0 1170 140" aria-label="Laufendes Taktsignal: SDR überträgt einmal pro Takt, DDR an steigender und fallender Flanke"></svg>
+        <div class="ctl"><label for="ddrClk">Takt</label><input type="range" id="ddrClk" min="100" max="4400" step="100" value="1600"><span class="readout" id="ddrOut"></span><span class="std" id="ddrStd"></span></div>
+      </div>
+      <!--/D-->
       <p class="exp"><b style="color:var(--ink)">DDR = Double Data Rate:</b> Daten werden bei der steigenden <i>und</i> der fallenden Taktflanke übertragen – doppelte Datenrate ohne höheren Takt.</p>
     </div>
     <figure style="margin:0">
@@ -483,7 +528,7 @@ body.present #livebox{display:none!important}
       <figcaption class="cap">Die Kerbe sitzt je Generation anders.<br>Grafik: Martini, gemeinfrei</figcaption>
     </figure>
   </div>
-  <aside class="notes">Heutiger Arbeitsspeicher ist DDR-SDRAM. DDR heißt Double Data Rate: pro Takt werden zweimal Daten übertragen. Jede Generation senkt die Spannung und erhöht die Datenrate. Das Jahr ist das Jahr, in dem das Normungsgremium JEDEC den Standard veröffentlicht hat – im Handel kamen die Module oft später, DDR4 zum Beispiel erst 2014. Bei DDR5 ging die Norm 2020 bis 6400 MT/s und wurde 2024 auf 8800 MT/s erweitert. Das Diagramm zeigt das Prinzip: Oben überträgt einfacher SDRAM nur an der steigenden Taktflanke, unten DDR an der steigenden und an der fallenden – doppelt so viele Übertragungen bei gleichem Takt. Wichtig für die Praxis: Die Generationen sind nicht kompatibel – die Kerbe sitzt an einer anderen Stelle, auch bei DDR4 und DDR5, obwohl beide 288 Pins haben.</aside>
+  <aside class="notes">Heutiger Arbeitsspeicher ist DDR-SDRAM. DDR heißt Double Data Rate: pro Takt werden zweimal Daten übertragen. Jede Generation senkt die Spannung und erhöht die Datenrate. Das Jahr ist das Jahr, in dem das Normungsgremium JEDEC den Standard veröffentlicht hat – im Handel kamen die Module oft später, DDR4 zum Beispiel erst 2014. Bei DDR5 ging die Norm 2020 bis 6400 MT/s und wurde 2024 auf 8800 MT/s erweitert. Das Diagramm läuft live: Oben überträgt einfacher SDRAM nur an der steigenden Taktflanke, unten DDR an der steigenden und an der fallenden – doppelt so viele Übertragungen bei gleichem Takt. Mit dem Regler ändere ich den Takt: Bei 1600 MHz kommt DDR auf 3200 MT/s – das entspricht DDR4-3200. Wichtig für die Praxis: Die Generationen sind nicht kompatibel – die Kerbe sitzt an einer anderen Stelle, auch bei DDR4 und DDR5, obwohl beide 288 Pins haben.</aside>
 </section>
 
 <!-- 9 DIMM / SO-DIMM -->
@@ -518,7 +563,7 @@ body.present #livebox{display:none!important}
       <p class="cap">Foto: Suyash.dwivedi, CC BY-SA 4.0</p>
     </figure>
   </div>
-  <aside class="notes">DIMM steht für Dual Inline Memory Module. Desktop-PCs nutzen das lange DIMM, Laptops das kurze SO-DIMM – Small Outline DIMM. Ein DDR5-DIMM ist etwa 133 Millimeter lang, ein DDR5-SO-DIMM etwa 68 Millimeter. Leistungsmäßig gibt es keinen Vorteil der einen gegenüber der anderen Bauform. Beim Aufrüsten muss man trotzdem genau die passende Bauform und Generation kaufen.</aside>
+  <aside class="notes">DIMM steht für Dual Inline Memory Module. Desktop-PCs nutzen das lange DIMM, Laptops das kurze SO-DIMM – Small Outline DIMM. Ein DDR5-DIMM ist etwa 133 Millimeter lang, ein DDR5-SO-DIMM etwa 70 Millimeter. Leistungsmäßig gibt es keinen Vorteil der einen gegenüber der anderen Bauform. Beim Aufrüsten muss man trotzdem genau die passende Bauform und Generation kaufen.</aside>
 </section>
 
 <!-- 10 RAM VOLL -->
@@ -528,16 +573,23 @@ body.present #livebox{display:none!important}
 .s-full .box h3{font-size:38px;margin:0 0 6px;font-weight:900}
 .s-full .box .sub{font-size:24px;color:var(--mute);margin:0 0 18px}
 .s-full .cap{display:flex;height:110px;border-radius:14px;background:var(--bg3);overflow:hidden;gap:3px;padding:3px}
-.s-full .blk{border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#0e1116;white-space:nowrap;overflow:hidden;animation:pop .35s cubic-bezier(.2,1.2,.4,1) both;padding:0 6px}
+.s-full .blk{border:0;cursor:pointer;font-family:Figtree,sans-serif;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#0e1116;white-space:nowrap;overflow:hidden;animation:pop .35s cubic-bezier(.2,1.2,.4,1) both;padding:0 6px}
 .s-full .pf{display:flex;flex-wrap:wrap;gap:8px;min-height:96px;align-content:flex-start}
 .s-full .pf .blk{height:44px;padding:0 14px;opacity:.85}
 .s-full .ctl{margin:0 0 6px}
 .s-full .warn{color:var(--red);font-weight:700}
+.s-full .blk:hover{filter:brightness(1.15)}
+.s-full .blk:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.loadbar{height:10px;background:#2a2219;margin:10px 0 0;overflow:hidden}
+.loadbar[hidden]{display:none}
+.loadbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--cu),var(--amber));transform-origin:left;transform:scaleX(0)}
+@keyframes load{to{transform:scaleX(1)}}
 .s-full .note{margin:0;font-size:28px;max-width:1600px}
 .s-full code{font-family:ui-monospace,Consolas,monospace;font-size:26px;background:var(--bg3);padding:2px 10px;border-radius:8px}
 </style>
 <section class="slide s-full" data-name="RAM voll">
   <h2 class="in">Was passiert, wenn der RAM voll ist?</h2>
+  <!--D:full-->
   <div class="sim ia in">
     <div class="box" style="border-left:12px solid var(--red)">
       <h3 class="red">Arbeitsspeicher</h3>
@@ -548,11 +600,13 @@ body.present #livebox{display:none!important}
       <h3 class="green">Auslagerungsdatei</h3>
       <p class="sub"><code>pagefile.sys</code> auf der SSD</p>
       <div class="pf" id="fullPf"></div>
+      <div class="loadbar" id="fullLoad" hidden><i></i></div>
     </div>
   </div>
   <div class="ctl ia in"><button class="btn" id="fullOpen">Programm öffnen</button><button class="btn" id="fullReset">Zurücksetzen</button><span class="readout" id="fullOut">Beispielwerte, vereinfachtes Modell, 16 GB RAM.</span></div>
+  <!--/D-->
   <p class="note in">Ist der RAM voll, verschiebt Windows länger nicht genutzte Daten in die Auslagerungsdatei und nennt das <b>„virtueller Arbeitsspeicher“</b>. Das verhindert Abstürze, ist aber <b>deutlich langsamer</b> als echter RAM. Eine Auslagerungsdatei ersetzt keinen RAM.</p>
-  <aside class="notes">Live-Demo mit Beispielwerten: Ich öffne nacheinander Programme. Solange sie in die 16 GB passen, liegt alles im Arbeitsspeicher. Wird es zu viel, verschiebt Windows die am längsten nicht genutzten Daten in die Datei pagefile.sys auf dem Laufwerk – Windows nennt das virtuellen Arbeitsspeicher. Weil selbst eine schnelle SSD viel langsamer ist als RAM, merkt man das: Programme reagieren verzögert, wenn sie auf ausgelagerte Daten zugreifen. Deshalb ist genug Arbeitsspeicher so wichtig.</aside>
+  <aside class="notes">Live-Demo mit Beispielwerten: Ich öffne nacheinander Programme. Solange sie in die 16 GB passen, liegt alles im Arbeitsspeicher. Wird es zu viel, verschiebt Windows die am längsten nicht genutzten Daten in die Datei pagefile.sys auf dem Laufwerk – Windows nennt das virtuellen Arbeitsspeicher. Weil selbst eine schnelle SSD viel langsamer ist als RAM, merkt man das: Programme reagieren verzögert, wenn sie auf ausgelagerte Daten zugreifen. Danach tippe ich auf einen ausgelagerten Block: Er muss erst von der SSD zurückgeholt werden – das dauert sichtbar länger, und dafür wandern andere Daten in die Auslagerungsdatei. Ein Block, der komplett im RAM liegt, ist dagegen sofort da. Deshalb ist genug Arbeitsspeicher so wichtig.</aside>
 </section>
 
 <!-- 11 ROM -->
@@ -588,6 +642,54 @@ body.present #livebox{display:none!important}
   <aside class="notes">ROM heißt Read-Only Memory, auf Deutsch Festwertspeicher. Er behält seine Daten ohne Strom und wird im normalen Betrieb nur gelesen. Die Entwicklung ging Schritt für Schritt Richtung „wieder beschreibbar“: Beim Masken-ROM ist der Inhalt fest eingebaut, ein PROM kann man genau einmal programmieren. Beim EPROM löscht man den Inhalt mit starkem UV-Licht durch dieses Quarzfenster, das dauert je nach UV-Lampe etwa 20 bis 30 Minuten. Deshalb war das Fenster im Alltag mit einem Aufkleber zugeklebt – sogar Sonnenlicht kann ein EPROM in etwa einer Woche löschen. Das EEPROM lässt sich elektrisch löschen, und Flash-Speicher löscht blockweise. Zur Geschichte: Das EPROM hat Dov Frohman 1971 bei Intel erfunden, Flash-Speicher Fujio Masuoka 1980 bei Toshiba – vorgestellt wurde er 1984. Flash ist der Speicher, der heute in SSDs, USB-Sticks und im Firmware-Chip steckt.</aside>
 </section>
 
+<!-- 11b ROM-LABOR -->
+<style>
+.s-romlab .tabs{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 24px}
+.s-romlab .tabs button{font:600 26px "Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);background:var(--bg2);border:2px solid var(--line);padding:12px 26px;cursor:pointer;border-radius:4px}
+.s-romlab .tabs button.on{color:#0b0a08;background:var(--blueT);border-color:var(--blueT)}
+.s-romlab .tabs button:focus-visible{outline:4px solid var(--amber);outline-offset:3px}
+.s-romlab .lab{display:grid;grid-template-columns:1fr 560px;gap:50px;align-items:start}
+.s-romlab .bitsx{display:flex;flex-direction:column;gap:34px;transition:filter .4s}
+.s-romlab .bitsx.uv{filter:drop-shadow(0 0 30px rgba(170,120,255,.9)) hue-rotate(40deg)}
+.s-romlab .blkx{background:var(--bg2);border:2px solid var(--line);padding:16px 18px}
+.s-romlab .blkx .bl{display:block;font:600 20px "Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin:0 0 10px}
+.s-romlab .blkx .row{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.s-romlab .blkx button{height:120px;font:700 56px "Chakra Petch",sans-serif;border:2px solid var(--line);cursor:pointer;transition:background .2s,color .2s}
+.s-romlab .blkx button.one{background:rgba(77,141,255,.16);border-color:rgba(77,141,255,.5);color:#dbe6ff}
+.s-romlab .blkx button.zero{background:#120d08;color:#8a7c68}
+.s-romlab .blkx button.lock{cursor:not-allowed}
+.s-romlab .blkx button:focus-visible{outline:3px solid var(--amber)}
+.s-romlab .shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.s-romlab .info{background:var(--bg2);border:2px solid var(--line);border-left:10px solid var(--blue);padding:26px 30px;font-size:30px;line-height:1.45;margin:0 0 20px}
+.s-romlab .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.s-romlab .uvbar{flex-basis:100%;height:12px;background:#2a2219;overflow:hidden}
+.s-romlab .uvbar[hidden]{display:none}
+.s-romlab .uvbar i{display:block;height:100%;background:linear-gradient(90deg,#7c5cff,#c9b8ff);transform-origin:left;transform:scaleX(0)}
+.s-romlab .out{font-size:25px;margin:18px 0 0;min-height:70px;color:var(--ink)}
+.s-romlab .out.bad{color:var(--red)}
+</style>
+<section class="slide s-romlab" data-name="ROM-Labor">
+  <h2 class="in">ROM-Arten zum Ausprobieren</h2>
+  <p class="lead in" style="margin-bottom:10px">Was lässt sich bei welcher ROM-Art ändern – und wie wird gelöscht?</p>
+  <!--D:rom-->
+  <div class="ia in">
+    <div class="tabs" id="romTabs" role="group" aria-label="ROM-Art wählen">
+      <button data-t="mask">Masken-ROM</button><button data-t="prom">PROM</button><button data-t="eprom">EPROM</button><button data-t="eeprom">EEPROM</button><button data-t="flash">Flash</button>
+    </div>
+    <div class="lab">
+      <div class="bitsx" id="romBits"></div>
+      <div>
+        <p class="info" id="romInfo"></p>
+        <div class="acts" id="romActs"></div>
+        <p class="out" id="romOut" role="status"></p>
+      </div>
+    </div>
+  </div>
+  <!--/D-->
+  <aside class="notes">Hier kann man die ROM-Arten selbst ausprobieren. Beim Masken-ROM lässt sich nichts ändern – der Inhalt kommt aus der Fabrik. Ein PROM kommt leer an, alle Bits stehen auf 1; jedes Bit kann ich genau einmal auf 0 programmieren, danach nie wieder ändern. Beim EPROM programmiere ich Bits auf 0; zurück auf 1 geht nur, indem der ganze Chip mit UV-Licht gelöscht wird – das dauert in echt etwa 20 bis 30 Minuten, hier im Zeitraffer. Das EEPROM lässt sich elektrisch in kleinen Einheiten ändern, in echt byteweise. Und beim Flash-Speicher programmiere ich Bits auf 0, löschen kann ich aber nur blockweise – ein ganzer Block wird auf einmal wieder auf 1 gesetzt. Genau deshalb ist Flash schnell beim Löschen großer Datenmengen und steckt heute in SSDs und USB-Sticks.</aside>
+</section>
+
 <!-- 12 UEFI -->
 <style>
 .s-fw .wrap{display:grid;grid-template-columns:860px 1fr;gap:64px;flex:1}
@@ -614,7 +716,7 @@ body.present #livebox{display:none!important}
 
 <!-- 13 START -->
 <style>
-.s-boot .line{position:relative;margin:auto 0 0;height:400px}
+.s-boot .line{position:relative;margin:30px 0 0;height:330px}
 .s-boot .trk{position:absolute;left:40px;right:40px;top:44px;height:16px;border-radius:8px;background:linear-gradient(90deg,var(--amber),var(--blue) 35%,var(--green) 62%,var(--red))}
 .s-boot .sts{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
 .s-boot .s{position:relative;padding-top:120px}
@@ -634,8 +736,22 @@ body.present #livebox{display:none!important}
 .slide.on.s-boot .s:nth-child(3),.slide.on.s-boot .s:nth-child(3)::before{animation-delay:1.9s}
 .slide.on.s-boot .s:nth-child(4),.slide.on.s-boot .s:nth-child(4)::before{animation-delay:2.65s}
 .slide.on.s-boot .s:nth-child(5),.slide.on.s-boot .s:nth-child(5)::before{animation-delay:3.4s}
-.slide.on.s-boot .end{animation:rise .6s 4s both}
-.s-boot .end{font-size:30px;margin:0 0 auto}
+.s-boot .s.act::before{border-color:var(--amber);box-shadow:0 0 22px rgba(232,176,74,.8);background:var(--amber)}
+.s-boot .s.act h3{text-shadow:0 0 18px rgba(232,176,74,.5)}
+.bootdemo{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:var(--bg2);border:2px solid var(--line);padding:22px 30px;margin:0}
+.bootdemo .chips{display:flex;gap:18px}
+.chip{width:200px;padding:22px 12px 20px;border:3px solid #4a3926;background:#120d08;text-align:center;font:700 30px "Chakra Petch",sans-serif;text-transform:uppercase;position:relative;transition:border-color .3s,box-shadow .3s}
+.chip small{display:block;font:600 16px Figtree,sans-serif;color:var(--mute);text-transform:none;margin-top:4px}
+.chip.hot{border-color:var(--amber);box-shadow:0 0 22px rgba(232,176,74,.55)}
+.chip.ram .fill{position:absolute;left:0;bottom:0;height:8px;width:var(--p,0%);background:var(--red);transition:width .8s ease}
+.bootdemo .ctl{gap:20px}
+.bootdemo .log{font-size:26px;margin:12px 0 0;line-height:1.4;min-height:72px}
+.bootdemo .log .ok{color:var(--green);font-weight:700}
+.bootSteps{margin:0 0 0 30px;padding:0}
+.bootSteps li{font-size:28px;line-height:1.4;margin:0 0 10px;color:var(--mute)}
+.bootSteps li.done{color:var(--ink)}
+.bootSteps li.act{color:var(--amber);font-weight:700}
+.slide .phone-only{display:none}
 </style>
 <section class="slide s-boot" data-name="Start">
   <h2 class="in">Zusammenspiel: Was passiert beim Einschalten?</h2>
@@ -649,8 +765,17 @@ body.present #livebox{display:none!important}
       <div class="s"><b>5</b><h3 class="red">Arbeiten im RAM</h3><p>Betriebssystem und Programme laufen im Arbeitsspeicher.</p></div>
     </div>
   </div>
-  <p class="end">Beim Ausschalten ist der RAM wieder leer – Firmware und SSD behalten ihre Daten.</p>
-  <aside class="notes">Hier sieht man, warum ein PC beide Speicherarten braucht. Beim Einschalten ist der RAM leer, weil er flüchtig ist. Deshalb muss der Start aus einem nicht flüchtigen Speicher kommen: Die UEFI-Firmware im Flash-Chip läuft zuerst, initialisiert und testet die Hardware und übergibt dann an den Boot-Manager. Der lädt das Betriebssystem von der SSD in den Arbeitsspeicher. Ab dann arbeitet der Prozessor mit dem RAM. Die Animation zeigt den Ablauf Schritt für Schritt.</aside>
+  <!--D:boot-->
+  <div class="bootdemo ia in">
+    <div class="chips"><div class="chip" id="bootFw">Flash<small>UEFI-Firmware</small></div><div class="chip ram" id="bootRam">RAM<small>Arbeitsspeicher</small><span class="fill"></span></div><div class="chip" id="bootSsd">SSD<small>Betriebssystem</small></div></div>
+    <div>
+      <div class="ctl"><button class="btn" id="bootPwr">PC einschalten</button></div>
+      <ol class="bootSteps phone-only"><li>Strom an – der RAM ist leer.</li><li>Die UEFI-Firmware aus dem Flash läuft als Erstes.</li><li>Sie initialisiert und testet die Hardware.</li><li>Der Boot-Manager lädt das Betriebssystem von der SSD in den RAM.</li><li>Betriebssystem und Programme laufen im RAM.</li></ol>
+      <p class="log" id="bootLog"></p>
+    </div>
+  </div>
+  <!--/D-->
+  <aside class="notes">Hier sieht man, warum ein PC beide Speicherarten braucht. Beim Einschalten ist der RAM leer, weil er flüchtig ist. Deshalb muss der Start aus einem nicht flüchtigen Speicher kommen: Die UEFI-Firmware im Flash-Chip läuft zuerst, initialisiert und testet die Hardware und übergibt dann an den Boot-Manager. Der lädt das Betriebssystem von der SSD in den Arbeitsspeicher. Ab dann arbeitet der Prozessor mit dem RAM. Beim Ausschalten ist der RAM wieder leer – Firmware und SSD behalten ihre Daten. Mit „PC einschalten“ spiele ich den Ablauf Schritt für Schritt ab: Die Chips zeigen, welcher Speicher gerade arbeitet, und der RAM füllt sich im Wesentlichen erst ab Schritt 4 mit dem Betriebssystem.</aside>
 </section>
 
 <!-- 14 VERGLEICH -->
@@ -750,6 +875,64 @@ body.present #livebox{display:none!important}
 
 </div></div>
 
+
+<!-- ===== Chip-Makro-Theme (überschreibt die Folienstile) ===== -->
+<style>
+.slide{background:radial-gradient(1500px 950px at 80% 35%,#18120b 0%,#0b0a08 62%)}
+.slide h2{font-family:"Chakra Petch",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.01em;font-size:60px;line-height:1.05}
+.slide img{border-radius:2px}
+.traces{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:-1}
+.traces .t{fill:none;stroke:#2a2016;stroke-width:6}
+.traces .p{fill:none;stroke:#e8b04a;stroke-width:6;stroke-linecap:round;stroke-dasharray:46 1600;opacity:.7;animation:flow 7s linear infinite}
+.traces .v{fill:#18120b;stroke:#4a3926;stroke-width:4}
+.traces.strong .t{stroke:#3a2c1c}
+.traces.strong .p{opacity:1;filter:drop-shadow(0 0 6px rgba(232,176,74,.7))}
+@keyframes flow{from{stroke-dashoffset:1650}to{stroke-dashoffset:0}}
+/* Titel */
+.s-title .tlbl{font:600 26px "Chakra Petch",sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--cu);margin:0 0 22px}
+.s-title h1{font-family:"Chakra Petch",sans-serif;font-weight:700;text-transform:uppercase;font-size:136px;line-height:.94;letter-spacing:-.005em}
+.s-title h1 em{font-style:normal;color:var(--amber)}
+.s-title h1 .slash{color:var(--cu);font-weight:500}
+.s-title .bar b{border-radius:0;height:10px}
+.s-title .qr{border-radius:4px;border:2px solid var(--cu);background:rgba(11,10,8,.92)}
+.s-title .qr .code{border-radius:2px}
+.s-title .qr h3{font-family:"Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.04em}
+/* Karten und Kästen: eckig, Kupferkante */
+.s-plan .track{background:linear-gradient(90deg,var(--cu),var(--amber));height:12px;border-radius:0;box-shadow:0 0 14px rgba(232,176,74,.4)}
+.s-plan .stop::before{border-radius:0;border-color:var(--amber);background:#1a140d}
+.s-plan .stop h3{font-family:"Chakra Petch",sans-serif;text-transform:uppercase}
+.s-hier .bar{border-radius:3px;font-family:"Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.s-hier .side div{border-radius:2px;border:2px solid var(--line)}
+.s-lat .bar{border-radius:2px}
+.s-lat .t{font-family:"Chakra Petch",sans-serif}
+.s-lat .nm{font-family:"Chakra Petch",sans-serif;text-transform:uppercase}
+.s-board .ph img{border-radius:2px;border:2px solid var(--line)}
+.s-board .mk{border-radius:2px}
+.s-board .lbl{border-radius:2px;font-family:"Chakra Petch",sans-serif;text-transform:uppercase}
+.s-ddr img{border-radius:2px;border:2px solid var(--line)}
+.s-form img{border-radius:2px!important;border:2px solid var(--line)}
+.s-form h3{font-family:"Chakra Petch",sans-serif;text-transform:uppercase}
+.s-full .box{border-radius:2px;border:2px solid var(--line)}
+.s-full .box h3{font-family:"Chakra Petch",sans-serif;text-transform:uppercase}
+.s-full .cap{border-radius:2px;background:#120d08;border:2px solid var(--line)}
+.s-full .blk{border-radius:2px}
+.s-rom .tl::before{border-radius:0}
+.s-rom .st::before{border-radius:0;border-color:var(--blueT);background:#1a140d}
+.s-rom .st h3{font-family:"Chakra Petch",sans-serif;text-transform:uppercase}
+.s-rom img{border-radius:2px;border:2px solid var(--line)}
+.s-fw img{border-radius:2px;border:2px solid var(--line)}
+.s-fw li{border-radius:2px;border:2px solid var(--line);border-left:10px solid var(--blue)}
+.s-boot .trk{border-radius:0;height:12px;background:linear-gradient(90deg,var(--cu),var(--amber))}
+.s-boot .s::before{border-radius:0;border-color:#d8cdbd;background:#1a140d}
+.s-boot .s h3{font-family:"Chakra Petch",sans-serif;text-transform:uppercase}
+.s-boot .pk{border-radius:0;background:var(--amber);box-shadow:0 0 18px rgba(232,176,74,.8)}
+.s-cmp th{font-family:"Chakra Petch",sans-serif;text-transform:uppercase}
+.s-cmp td{border-top-color:#2a2219}
+.s-end h2{font-family:"Chakra Petch",sans-serif;text-transform:uppercase;color:var(--amber)}
+.s-end .bar b{border-radius:0!important}
+.s-src h3{font-family:"Chakra Petch",sans-serif;text-transform:uppercase;letter-spacing:.06em}
+#ui button,#count{font-family:"Chakra Petch",sans-serif}
+</style>
 <div id="notes" role="region" aria-label="Sprechernotizen"><h4>Sprechernotizen</h4><div id="ntx"></div></div>
 <div id="hint">← → blättern · N Notizen · F Vollbild · P Präsentieren</div>
 <div id="livebox" role="dialog" aria-label="Live-Kopplung" hidden>
@@ -764,7 +947,7 @@ body.present #livebox{display:none!important}
   <button id="lbtn" aria-haspopup="dialog"><span id="ldot"></span>Live</button>
   <button id="pbtn">Präsentieren</button>
   <button id="prev" aria-label="Vorherige Folie">←</button>
-  <span id="count">1 / 17</span>
+  <span id="count">1 / 18</span>
   <button id="next" aria-label="Nächste Folie">→</button>
   <button id="nbtn" aria-pressed="false">Notizen</button>
   <button id="fbtn">Vollbild</button>
@@ -797,6 +980,19 @@ slides.forEach((s,i)=>{
   m.innerHTML=h;s.appendChild(m);
 });
 
+/* Leiterbahnen im Hintergrund jeder Folie */
+{
+  const TP=['M1920 140 H1600 L1520 220 V420 H1380','M1920 860 H1700 L1620 780 V640','M1280 1080 V980 L1360 900 H1560','M0 1000 H220 L300 920 V860','M1750 0 V90 L1670 170 H1500','M1920 520 H1800 L1740 580 V700 H1640','M0 120 H140 L220 40 V0','M900 1080 V1020 L960 960 H1120'];
+  const NS='http://www.w3.org/2000/svg';
+  slides.forEach((sl,i)=>{
+    if(sl.classList.contains('s-src'))return;
+    const pick=[0,1,2,3,4,5,6,7].filter(k=>(k+i)%3!==0).slice(0,i===0?8:5);
+    let h='';pick.forEach(k=>{h+='<path class="t" d="'+TP[k]+'"/>';});
+    pick.forEach((k,j)=>{if(j%2===0)h+='<path class="p" style="animation-delay:'+(-(i*1.7+j*2.3)%7).toFixed(1)+'s" d="'+TP[k]+'"/>';});
+    const sv=document.createElementNS(NS,'svg');sv.setAttribute('class','traces'+(i===0?' strong':''));sv.setAttribute('viewBox','0 0 1920 1080');sv.setAttribute('aria-hidden','true');
+    sv.innerHTML=h;sl.insertBefore(sv,sl.firstChild);
+  });
+}
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+k+')';}
 addEventListener('resize',fit);fit();
 function setNotes(){const a=slides[cur].querySelector('.notes');ntx.textContent=a?a.textContent:'';}
@@ -825,7 +1021,7 @@ function show(i,instant){
   },880);
 }
 /* ===== Live-Kopplung mit mitmachen.html (Supabase) ===== */
-const DEMO={'s-vol':'vol','s-ram':'ram','s-sd':'sd','s-full':'full'};
+const DEMO={'s-vol':'vol','s-ram':'ram','s-sd':'sd','s-ddr':'ddr','s-full':'full','s-romlab':'rom','s-boot':'boot'};
 const cfg=window.LIVE_CONFIG||{};
 const sb=(cfg.url&&cfg.key&&window.supabase)?window.supabase.createClient(cfg.url,cfg.key):null;
 let lkey='';try{lkey=localStorage.getItem('liveKey')||'';}catch(e){}
@@ -879,25 +1075,6 @@ function updHash(){try{history.replaceState(null,'','#folie-'+(cur+1));}catch(e)
   hooks['s-lat']={enter:play};
 }
 
-/* ===== Diagramm: SDR vs. DDR ===== */
-{
-  const sv=$('ddrSvg');const x0=200,x1=1180,P=122;let h='';
-  const row=(y,lab,sub,both,col)=>{
-    let d='M'+x0+' '+(y+40);let x=x0;
-    while(x+P<=x1+1){d+=' H'+(x+P*.1)+' V'+y+' H'+(x+P*.6)+' V'+(y+40)+' H'+(x+P);x+=P;}
-    h+='<text x="0" y="'+(y+18)+'" style="font:800 26px Figtree,sans-serif;fill:'+col+'">'+lab+'</text>';
-    h+='<text x="0" y="'+(y+44)+'" style="font:600 19px Figtree,sans-serif;fill:#9aa3b0">'+sub+'</text>';
-    h+='<path class="clkpath" d="'+d+'" pathLength="1" fill="none" stroke="#6b7685" stroke-width="4" stroke-dasharray="1" />';
-    for(let k=0;x0+k*P<x1;k++){
-      const edges=[x0+k*P+P*.1];if(both)edges.push(x0+k*P+P*.6);
-      edges.forEach(ex=>{const del=(1.2+(ex-x0)/(x1-x0)*3.2).toFixed(2);
-        h+='<circle class="dot" cx="'+ex+'" cy="'+(y+20)+'" r="11" fill="'+col+'" style="animation-delay:'+del+'s"/>';});
-    }
-  };
-  row(8,'SDR','1× pro Takt',false,'#c9d2de');
-  row(92,'DDR','2× pro Takt',true,'#ef3b33');
-  sv.innerHTML=h;
-}
 
 /* ===== Bedienung ===== */
 $('next').onclick=fwd;
